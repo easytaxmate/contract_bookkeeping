@@ -329,7 +329,7 @@ async function simulate() {
     const subj = me[0], ks = subj ? kindsOf(d.r).filter(k => k === 'apt' || k === 'rh') : kindsOf(d.r);
     if (subj && !ks.length) ks.push('apt', 'rh');
     const months = (Number(end.slice(0, 4)) - Number(p.from2.slice(0, 4))) * 12 + Number(end.slice(5, 7)) - Number(p.from2.slice(5, 7)) + 1, trades = [], errs = [];
-    for (const k of ks) { try { const got = []; for (let i = 0; i < months; i += 12) got.push(...(await relay({a: 'trade', kind: k, sgg: d.pnu.slice(0, 5), umd: pc.umd, to: addM(end.slice(0, 7) + '-01', -i).slice(0, 7).replace('-', ''), n: Math.min(12, months - i)})).items);
+    for (const k of ks) { if (subj && k === 'rh' && trades.some(t => t.hit && t.kind === 'apt')) continue; try { const got = []; for (let i = 0; i < months; i += 12) got.push(...(await relay({a: 'trade', kind: k, sgg: d.pnu.slice(0, 5), umd: pc.umd, to: addM(end.slice(0, 7) + '-01', -i).slice(0, 7).replace('-', ''), n: Math.min(12, months - i)})).items);
       got.forEach(x => trades.push({...x, kind: k, hit: same(k, x, d, pc), dt: x.dealYear + '.' + String(x.dealMonth).padStart(2, '0') + '.' + String(x.dealDay).padStart(2, '0')})); } catch (e) { errs.push(KIND[k] + ': ' + e.message); } }
     const mine = trades.filter(t => t.hit && t.dt.replace(/\./g, '-') >= p.from2 && t.dt.replace(/\./g, '-') <= end).sort((a, b) => b.dt.localeCompare(a.dt));
     const units = subj && mine.length ? unitsOf(await ned('getApartHousingPriceAttr', d.pnu, {stdrYear: py.y}, 40), py.y, base) : [];
@@ -364,6 +364,11 @@ function drawSim() {
     else h += '<p><b>평가기간에 요건에 맞는 거래가 없습니다.</b></p><p>공동주택가격으로 신고하더라도, 아래 평가기간 밖 거래가 있으면 국세청이 평가심의위원회 심의를 거쳐 그 가액으로 과세할 수 있습니다.</p>';
     const may = J.C.filter(o => o.self === 1);
     if (may.length && !J.self.length) h += `<p class="err">${may.map(o => o.t.dt).join(', ')} 거래는 이 집 자체의 거래일 수 있습니다. 맞다면 그 가액이 먼저이니 등기사항증명서로 확인해 주세요.</p>`;
+    const why = o => [o.zone === 'in' ? '' : o.date < p.from ? `평가기간보다 ${days(o.date, p.from)}일 빠름` : o.date > p.to ? `${S.filed && p.to < p.to0 ? '신고일' : '평가기간'}보다 ${days(p.to, o.date)}일 늦음` : '', o.st === '가격' ? `공동주택가격 차이 ${dif(o)} (5% 초과)` : o.st === '해제' ? '계약 해제' : ''].filter(Boolean).join('<br>');
+    const MISS = J.R.filter(o => o.zone && ['가격', '해제'].includes(o.st) && Math.abs(Number(o.t.excluUseAr) - subj.area) * 100 <= subj.area * 5 + 1e-6).sort((a, b) => a.gap - b.gap);
+    const own = ['pre', 'late', 'post'].flatMap(z => J.Z[z].self);
+    if (own.length && !J.self.length) h += `<p class="err"><b>평가기간 밖에 이 집 자체의 거래로 보이는 건이 있습니다: ${own.map(o => o.t.dt + ' ' + num(o.amt) + '원').join(', ')}</b><br>평가심의위원회 심의를 거치면 이 가액이 시가가 될 수 있습니다. 평가기간에 유사매매사례가액이 있어도 마찬가지입니다(기준-2020-법령해석재산-0170).</p>`;
+    if (!J.C.length && MISS.length) h += `<p>가장 가까운 탈락 거래: ${MISS[0].t.dt} ${place(MISS[0].t)} ${num(MISS[0].amt)}원. 이유: ${why(MISS[0]).replace('<br>', ', ')}</p>`;
     const OUT = ['pre', 'late', 'post'].filter(z => J.Z[z].C.length), top = L => Math.max(...L.map(o => o.amt)), hi = OUT.length ? top(OUT.flatMap(z => J.Z[z].C)) : 0;
     if (J.value && hi > J.value) h += `<p class="err">평가기간 밖에 더 높은 거래(최고 ${num(hi)}원)가 있습니다. 아래 「기간별 과세 위험」을 확인해 주세요.</p>`;
     h += '</div>';
@@ -376,8 +381,9 @@ function drawSim() {
       + '<p class="small">평가기간에 가액이 있으면 심의로 인정된 가액이 그보다 우선하지는 않습니다(서울고법 2024누57622). 평가기간에 가액이 없으면 평가기간 밖 거래로 과세될 위험이 커집니다.</p>';
     const ord = L => L.slice().sort((a, b) => (a.cand.length ? a.min : 1e18) - (b.cand.length ? b.min : 1e18) || a.gap - b.gap);
     if (J.C.length) h += `<h3>평가기간 거래 중 요건에 맞거나 확인이 필요한 거래 ${J.C.length}건</h3>` + draw(ord(J.C));
-    const X = J.R.filter(o => o.zone === 'in' && ['면적', '가격', '해제'].includes(o.st));
-    if (X.length) h += `<h3>평가기간 거래 중 제외한 거래 ${X.length}건</h3>` + draw(X.slice(0, 20)) + (X.length > 20 ? '<p class="small">최근 20건만 표시했습니다.</p>' : '');
+    if (MISS.length) h += `<h3>면적은 맞지만 요건에서 빠진 거래 ${MISS.length}건</h3>` + tb(['계약일', '동·층', '>공동주택가격(원)', '>거래금액(원)', '빠진 이유'], MISS.slice(0, 30).map(o => [o.t.dt, place(o.t) + (o.cand.length === 1 ? ' ' + esc(o.cand[0].ho) + '호' : ''), o.cand.length ? (o.lo === o.hi ? num(o.lo) : num(o.lo) + ' ~ ' + num(o.hi)) : '-', num(o.amt), why(o)])) + (MISS.length > 30 ? '<p class="small">기준일에 가까운 30건만 표시했습니다.</p>' : '');
+    const X = J.R.filter(o => o.zone === 'in' && !MISS.includes(o) && ['면적', '해제'].includes(o.st));
+    if (X.length) h += `<p class="small">평가기간에 면적 차이가 5%를 넘어 뺀 거래가 ${X.length}건 더 있습니다.</p>`;
     const NM = {pre: '평가기간 전 2년 이내 거래', late: '신고일 뒤 평가기간 거래', post: '평가기간 뒤 법정결정기한까지 거래'};
     OUT.forEach(z => { const L = ord(J.Z[z].C); h += `<h3>${NM[z]} ${L.length}건</h3>` + draw(L.slice(0, 60), true) + (L.length > 60 ? '<p class="small">앞의 60건만 표시했습니다.</p>' : ''); });
     if (OUT.length) h += '<p class="small">공시가 변동은 계약일에 고시돼 있던 이 집의 공동주택가격이 평가기준일까지 바뀐 비율입니다. 심의에서는 그사이 가격변동의 특별한 사정이 있었는지가 쟁점입니다. 시세가 크게 바뀌었다는 이유로 과세가 취소된 사례가 있습니다(조심2023서0411, 조심2024서2300).</p>';
