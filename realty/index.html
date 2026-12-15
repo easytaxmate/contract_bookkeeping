@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>부동산 공부 조회 · 세주세무회계</title>
+<style>
+:root{--navy:#1b2f5e;--sky:#2f7fbe;--pale:#eaf3fa;--ink:#1b2438;--mut:#5b677d;--line:#d6dee9;--bad:#a8321f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f4f6f9;color:var(--ink);font:15px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{background:var(--navy);color:#fff;padding:16px}header div,main{max-width:960px;margin:auto}
+h1{font-size:21px;margin:0}header p{margin:2px 0 0;font-size:13.5px;opacity:.85}main{padding:14px 14px 60px}
+.box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+label{font-size:13px;color:var(--mut)}input[type=text]{width:100%;font:inherit;font-size:16px;padding:9px 11px;border:1px solid #aebacb;border-radius:6px}
+button,.btn{font:inherit;font-weight:600;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;padding:9px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.p{background:var(--navy);color:#fff}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #86bce4;outline-offset:1px}
+.q{display:grid;grid-template-columns:1fr 100px 100px;gap:10px}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.small{font-size:13px;color:var(--mut);margin:8px 0 0}.err{color:var(--bad)}
+#cand button{display:block;width:100%;text-align:left;margin-top:6px;border-color:var(--line);font-weight:400}
+#post{border:1px solid var(--line);margin-top:10px}
+.pick{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:6px}.pick label{color:var(--ink);font-size:15px;display:flex;gap:6px;align-items:center;min-height:36px}.pick input{width:18px;height:18px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:14px}
+.doc h2{font-size:19px;margin:0;color:var(--navy)}.doc h3{font-size:15px;margin:18px 0 6px;color:var(--navy)}
+.top{border-bottom:2px solid var(--navy);padding-bottom:8px;margin-bottom:12px}.top p{margin:2px 0 0;font-size:13.5px;color:var(--mut)}
+.sc{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--pale);font-weight:600}.kv th{width:17%}.kv td{width:33%}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sc td:first-child,.sc th{white-space:nowrap;overflow-wrap:normal}.sc{margin-top:8px}.src{font-size:12px;color:var(--mut);margin:12px 0 0}.sample{color:var(--bad);font-weight:700}
+@media(max-width:640px){.q{grid-template-columns:1fr 1fr}.q>:first-child{grid-column:1/-1}.kv tr{display:grid;grid-template-columns:34% 66%}.kv th:empty,.kv td:empty{display:none}.kv th,.kv td{width:auto}.doc{padding:14px}}
+@page{size:A4;margin:14mm}
+@media print{body{background:#fff;font-size:10.5pt}header,.ui,.off{display:none!important}main{padding:0;max-width:none}.doc{border:0;padding:0;margin:0;break-after:page}.doc.last{break-after:auto}.sc{overflow:visible}tr,h3{break-inside:avoid}h3{break-after:avoid}thead{display:table-header-group}th{-webkit-print-color-adjust:exact;print-color-adjust:exact}table{font-size:9.5pt}
+.kv tr{display:table-row}.kv th:empty,.kv td:empty{display:table-cell}.kv th{width:17%}.kv td{width:33%}}
+</style></head><body>
+<header class="ui"><div><h1>부동산 공부 조회</h1><p>주소 하나로 건축물대장 · 토지대장 · 공시지가 · 주택가격을 조회하고 PDF로 저장합니다.</p></div></header>
+<main>
+<form class="box ui" id="f">
+ <div class="q"><div><label for="q">주소 (지번 또는 도로명)</label><input type="text" id="q" placeholder="예: 마포구 독막로 239" autocomplete="off"></div>
+ <div><label for="dong">동 (공동주택)</label><input type="text" id="dong" placeholder="101"></div>
+ <div><label for="ho">호 (공동주택)</label><input type="text" id="ho" placeholder="1203"></div></div>
+ <div class="acts"><button class="p" id="go">조회</button><button type="button" id="daum">우편번호 창에서 찾기</button><button type="button" id="demo">예시 화면 보기</button></div>
+ <p class="small">건물이 없는 땅은 지번으로 입력해 주세요. 임야는 「산 12-3」처럼 적습니다.</p>
+ <p class="small" id="msg" role="status"></p><div id="cand"></div><div id="post" hidden></div>
+</form>
+<div class="box ui" id="bar" hidden>
+ <div class="pick" id="pick"></div>
+ <div class="acts"><button class="p" id="pdf">선택한 문서 PDF로 저장</button><button type="button" id="copy">지번 주소 복사</button></div>
+ <p class="small">인쇄 창에서 프린터를 「PDF로 저장」으로 고르면 됩니다. 이 PDF는 조회 결과를 정리한 내부 검토용이며 관공서 발급본이 아닙니다.</p>
+ <p class="small">제출용 원본 발급:</p>
+ <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.kras.go.kr">일사편리</a><a class="btn" target="_blank" rel="noopener" href="https://www.gov.kr">정부24</a><a class="btn" target="_blank" rel="noopener" href="https://www.eais.go.kr">세움터</a><a class="btn" target="_blank" rel="noopener" href="https://www.realtyprice.kr">공시가격알리미</a></div>
+</div>
+<div id="out"></div>
+</main>
+<script>
+'use strict';
+/* 배포 때 중계 서버(Apps Script) 주소를 넣습니다. 인증키는 이 파일에 적지 않습니다. */
+const RELAY = '';
+const V = 'https://api.vworld.kr';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const has = v => v !== undefined && v !== null && String(v).trim() !== '';
+const num = (v, u = '') => has(v) && isFinite(v) ? Number(v).toLocaleString('ko-KR', {maximumFractionDigits: 4}) + u : '-';
+const pos = (v, u) => Number(v) ? num(v, u) : '-';
+const day = v => { const s = String(v ?? '').replace(/\D/g, ''); return s.length === 8 ? s.slice(0,4) + '.' + s.slice(4,6) + '.' + s.slice(6) : has(v) ? String(v).trim() : '-'; };
+const txt = v => has(v) ? esc(String(v).trim()) : '-';
+let KEY = null, run = 0, cur = null;
+
+/* ── 통신 ── */
+async function relay(p) {
+  if (!RELAY) throw new Error('아직 중계 서버가 연결되지 않았습니다. 「예시 화면 보기」로 화면만 확인할 수 있습니다.');
+  let j;
+  try { j = await (await fetch(RELAY + '?' + new URLSearchParams(p))).json(); }
+  catch (e) { throw new Error('중계 서버에 연결하지 못했습니다. 잠시 후 다시 조회해 주세요.'); }
+  if (!j.ok) throw new Error(j.error || '중계 서버 오류');
+  return j;
+}
+/* 브이월드는 해외 서버 접속을 막으므로 이 PC에서 바로 부릅니다(JSONP). */
+function jsonp(path, p) {
+  return new Promise((ok, no) => {
+    const cb = 'cb' + Math.random().toString(36).slice(2), s = document.createElement('script');
+    const end = (f, v) => { clearTimeout(t); window[cb] = () => {}; s.remove(); f(v); };
+    const t = setTimeout(() => end(no, new Error('브이월드 응답이 늦습니다. 다시 조회해 주세요.')), 20000);
+    window[cb] = d => end(ok, d);
+    s.onerror = () => end(no, new Error('브이월드에 연결하지 못했습니다.'));
+    s.src = V + path + '?' + new URLSearchParams({...p, key: KEY, domain: location.origin + location.pathname, format: 'json', callback: cb});
+    document.head.append(s);
+  });
+}
+function findErr(d) {
+  const r = d && d.response;
+  if (r && r.status === 'ERROR') return (r.error && (r.error.text || r.error.code)) || '오류';
+  for (const o of [d, r, ...Object.values(d || {})]) if (o && typeof o === 'object' && has(o.resultCode) && !/^(0+|OK|INFO-000)$/i.test(o.resultCode)) return o.resultMsg || o.resultCode;
+  return '';
+}
+/* 응답을 감싼 이름이 자료마다 달라, pnu가 들어 있는 목록을 찾습니다. */
+function rowsOf(d) {
+  if (Array.isArray(d)) return d.length && d[0] && d[0].pnu ? d : [];
+  if (d && typeof d === 'object') { if (d.pnu) return [d]; for (const v of Object.values(d)) { const r = rowsOf(v); if (r.length) return r; } }
+  return [];
+}
+const totalOf = d => { if (!d || typeof d !== 'object') return null; if (has(d.totalCount)) return Number(d.totalCount); for (const v of Object.values(d)) { const t = totalOf(v); if (t !== null) return t; } return null; };
+async function ned(op, pnu, extra = {}) {
+  let all = [];
+  for (let pageNo = 1; pageNo <= 10; pageNo++) {
+    const d = await jsonp('/ned/data/' + op, {pnu, numOfRows: 1000, pageNo, ...extra}), e = findErr(d);
+    if (e) throw new Error('브이월드 오류: ' + e);
+    const r = rowsOf(d), t = totalOf(d);
+    if (!r.length && t === null) throw new Error('브이월드 응답 형식이 예상과 다릅니다.');
+    if (!r.length && t > all.length) throw new Error('자료가 있다고 나오지만 읽지 못했습니다.');
+    all = all.concat(r);
+    if (!r.length || t === null || all.length >= t) return all.filter(x => String(x.pnu) === pnu);
+  }
+  throw new Error('자료가 너무 많습니다. 동·호를 입력해 주세요.');
+}
+
+/* ── 주소 → 필지고유번호 ── */
+const okPnu = s => /^\d{10}[12]\d{8}$/.test(s || '');
+async function search(q, category) {
+  const d = await jsonp('/req/search', {service: 'search', request: 'search', version: '2.0', type: 'address', category, query: q, size: 10, page: 1}), e = findErr(d);
+  if (e) throw new Error('주소 검색 오류: ' + e);
+  return (d.response && d.response.result && d.response.result.items) || [];
+}
+async function find(q) {
+  const list = (await search(q, 'parcel')).filter(x => okPnu(x.id)).map(x => ({pnu: x.id, jibun: x.address.parcel, road: x.address.road || ''}));
+  if (!list.length) for (const r of (await search(q, 'road')).slice(0, 5)) {
+    const road = r.address.road || '', jb = r.address.parcel || '';
+    if (!jb) continue;
+    const sgg = road.split(' ').filter(w => /(시|도|군|구)$/.test(w)).filter(w => !jb.includes(w)).join(' ');
+    const tail = jb.split(' ').slice(-2).join(' ');
+    for (const p of await search((sgg + ' ' + jb).trim(), 'parcel'))
+      if (okPnu(p.id) && p.address.parcel.endsWith(tail)) list.push({pnu: p.id, jibun: p.address.parcel, road});
+  }
+  return [...new Map(list.map(x => [x.pnu, x])).values()];
+}
+
+/* ── 조회 ── */
+const say = (s, bad) => { $('msg').textContent = s; $('msg').className = 'small' + (bad ? ' err' : ''); };
+const busy = b => { $('go').disabled = $('daum').disabled = b; };
+function reset() { cur = null; $('out').innerHTML = ''; $('cand').innerHTML = ''; $('bar').hidden = true; $('post').hidden = true; }
+async function ready() { if (!KEY) KEY = (await relay({a: 'cfg'})).vworld; }
+async function start(q) {
+  const id = ++run; reset(); busy(true); say('주소를 찾고 있습니다.');
+  try {
+    await ready(); const l = await find(q); if (id !== run) return;
+    if (!l.length) { say('주소를 찾지 못했습니다. 시·군·구부터 지번까지 적거나 「우편번호 창에서 찾기」를 이용해 주세요.', true); return; }
+    if (l.length === 1) { await load(l[0], id); return; }
+    say('주소가 ' + l.length + '건 나왔습니다. 조회할 곳을 골라 주세요.');
+    l.forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.textContent = x.jibun + (x.road ? ' (' + x.road + ')' : ''); b.onclick = () => { $('cand').innerHTML = ''; load(x, ++run); }; $('cand').append(b); });
+  } catch (e) { if (id === run) say(e.message, true); } finally { if (id === run) busy(false); }
+}
+async function load(a, id) {
+  busy(true); say(a.jibun + ' 조회 중입니다.');
+  try {
+    await ready();
+    const dong = $('dong').value.trim().replace(/동$/, ''), ho = $('ho').value.trim().replace(/호$/, '');
+    const bld = (op, x = {}) => relay({a: 'bld', op, pnu: a.pnu, ...x}), P = a.pnu;
+    const job = {recap: bld('recap'), title: bld('title'), floor: bld('floor'), lad: ned('ladfrlList', P), chr: ned('getLandCharacteristics', P), price: ned('getIndvdLandPriceAttr', P), house: ned('getIndvdHousingPriceAttr', P)};
+    if (ho) { // 대장마다 「101」과 「101동」 표기가 달라 두 가지로 찾습니다.
+      const tries = async f => { for (const [d, h] of [[dong, ho], [dong && dong + '동', ho + '호'], [dong && dong + '동', ho], [dong, ho + '호']]) { const r = await f(d ? {dong: d, ho: h} : {ho: h}); if ((r.items || r).length) return r; } return []; };
+      job.unit = tries(x => bld('unit', x)); job.apt = tries(x => ned('getApartHousingPriceAttr', P, {...(x.dong && {dongNm: x.dong}), hoNm: x.ho}));
+    }
+    const ks = Object.keys(job), rs = await Promise.allSettled(Object.values(job));
+    if (id !== run) return;
+    const r = {}; ks.forEach((k, i) => r[k] = rs[i].status === 'fulfilled' ? (rs[i].value.items ? {rows: rs[i].value.items, total: rs[i].value.total} : {rows: rs[i].value}) : {rows: [], err: rs[i].reason.message});
+    show({...a, dong, ho, at: new Date(), r});
+    const bad = ks.filter(k => r[k].err).length;
+    say(bad ? '일부 자료를 불러오지 못했습니다. 아래 붉은 글씨를 확인해 주세요.' : '조회를 마쳤습니다.', !!bad);
+  } catch (e) { if (id === run) say(e.message, true); } finally { if (id === run) busy(false); }
+}
+
+/* ── 표시 ── */
+const kv = a => { let h = '<table class="kv">'; for (let i = 0; i < a.length; i += 2) h += '<tr>' + [a[i], a[i+1] || ['', '']].map(([k, v]) => `<th>${k}</th><td>${v}</td>`).join('') + '</tr>'; return h + '</table>'; };
+const tb = (head, rows) => `<div class="sc"><table><thead><tr>${head.map(h => `<th${h[0] === '>' ? ' class="n"' : ''}>${h.replace('>', '')}</th>`).join('')}</tr></thead><tbody>${rows.map(r => '<tr>' + r.map((c, i) => `<td${head[i][0] === '>' ? ' class="n"' : ''}>${c}</td>`).join('') + '</tr>').join('')}</tbody></table></div>`;
+const none = (x, s) => x.err ? `<p class="err">조회하지 못했습니다: ${esc(x.err)}</p>` : `<p>${s}</p>`;
+const byYear = (a, b) => (b.stdrYear + String(b.stdrMt || '').padStart(2, '0')).localeCompare(a.stdrYear + String(a.stdrMt || '').padStart(2, '0'));
+const ym = x => txt(x.stdrYear) + (has(x.stdrMt) ? '.' + esc(String(x.stdrMt).padStart(2, '0')) : '');
+const rate = (l, i, k) => { const p = l[i+1] && Number(l[i+1][k]), c = Number(l[i][k]); return p && c ? ((c / p - 1) * 100).toFixed(2) + '%' : '-'; };
+const cut = x => x.total > x.rows.length ? `<p class="err">전체 ${num(x.total)}건 중 ${num(x.rows.length)}건만 표시했습니다.</p>` : '';
+
+function docs(d) {
+  const r = d.r, out = [];
+  let h = '';
+  r.recap.rows.forEach(b => h += '<h3>총괄표제부</h3>' + kv([['건물명', txt(b.bldNm)], ['주용도', txt(b.mainPurpsCdNm)], ['대지면적', pos(b.platArea, '㎡')], ['연면적', pos(b.totArea, '㎡')], ['건폐율', pos(b.bcRat, '%')], ['용적률', pos(b.vlRat, '%')], ['주건축물 수', pos(b.mainBldCnt, '동')], ['세대 / 가구 / 호', [b.hhldCnt, b.fmlyCnt, b.hoCnt].map(v => num(v)).join(' / ')], ['총 주차대수', pos(b.totPkngCnt, '대')], ['사용승인일', day(b.useAprDay)]]));
+  if (r.recap.err) h += none(r.recap);
+  const ts = d.dong ? (r.title.rows.filter(b => String(b.dongNm || '').replace(/동$/, '').trim() === d.dong)) : r.title.rows, use = ts.length ? ts : r.title.rows;
+  if (!use.length) h += none(r.title, '이 지번으로 등록된 건축물대장이 없습니다.');
+  use.forEach(b => {
+    h += `<h3>표제부${has(b.dongNm) ? ' · ' + txt(b.dongNm) : ''}${has(b.mainAtchGbCdNm) ? ' (' + txt(b.mainAtchGbCdNm) + ')' : ''}</h3>` + kv([['대장 종류', txt([b.regstrGbCdNm, b.regstrKindCdNm].filter(has).join(' · '))], ['건물명', txt(b.bldNm)], ['주용도', txt(b.mainPurpsCdNm)], ['기타용도', txt(b.etcPurps)], ['주구조', txt(b.strctCdNm)], ['지붕', txt(b.roofCdNm)], ['대지면적', pos(b.platArea, '㎡')], ['건축면적', pos(b.archArea, '㎡')], ['연면적', pos(b.totArea, '㎡')], ['용적률 산정 연면적', pos(b.vlRatEstmTotArea, '㎡')], ['건폐율', pos(b.bcRat, '%')], ['용적률', pos(b.vlRat, '%')], ['층수', `지상 ${num(b.grndFlrCnt)}층 / 지하 ${num(b.ugrndFlrCnt)}층`], ['높이', pos(b.heit, 'm')], ['세대 / 가구 / 호', [b.hhldCnt, b.fmlyCnt, b.hoCnt].map(v => num(v)).join(' / ')], ['허가일', day(b.pmsDay)], ['착공일', day(b.stcnsDay)], ['사용승인일', day(b.useAprDay)]]);
+    const fl = r.floor.rows.filter(f => String(f.mgmBldrgstPk) === String(b.mgmBldrgstPk));
+    if (fl.length) h += tb(['층', '구조', '용도', '>면적(㎡)'], fl.map(f => [txt([f.flrGbCdNm, f.flrNoNm].filter(has).join(' ')), txt(f.strctCdNm), txt(has(f.etcPurps) ? f.etcPurps : f.mainPurpsCdNm), num(f.area)]));
+  });
+  if (r.title.rows.length && r.floor.err) h += none(r.floor);
+  h += cut(r.title) + cut(r.floor);
+  if (d.ho) h += `<h3>전유·공용면적 · ${d.dong ? esc(d.dong) + '동 ' : ''}${esc(d.ho)}호</h3>` + (r.unit.rows.length ? tb(['구분', '동', '호', '층', '용도', '>면적(㎡)'], r.unit.rows.map(u => [txt(u.exposPubuseGbCdNm), txt(u.dongNm), txt(u.hoNm), txt(u.flrNoNm), txt(has(u.etcPurps) ? u.etcPurps : u.mainPurpsCdNm), num(u.area)])) + cut(r.unit) : none(r.unit, '해당 동·호를 찾지 못했습니다.'));
+  h += '<p class="small">소유자, 변동사항, 위반건축물 여부는 이 자료에 나오지 않습니다. 원본에서 확인해 주세요.</p>';
+  out.push(['건축물대장', h, '국토교통부 건축HUB 건축물대장정보 서비스(월 단위 갱신)']);
+
+  const c = r.chr.rows.slice().sort(byYear)[0] || {};
+  h = r.lad.rows.length ? r.lad.rows.map(l => kv([['대장 구분', txt(l.regstrSeCodeNm)], ['필지고유번호', txt(l.pnu)], ['지목', txt(l.lndcgrCodeNm)], ['면적', num(l.lndpclAr, '㎡')], ['소유 구분', txt(l.posesnSeCodeNm)], ['공유인 수', has(l.cnrsPsnCo) ? num(l.cnrsPsnCo, '명') : '-'], ['자료 기준일', day(l.lastUpdtDt)]])).join('') : none(r.lad, '토지대장 자료가 없습니다.');
+  h += '<h3>토지 특성</h3>' + (has(c.pnu) ? kv([['기준', ym(c)], ['용도지역', txt([c.prposArea1Nm, c.prposArea2Nm].filter(v => has(v) && v !== '지정되지않음').join(', '))], ['이용상황', txt(c.ladUseSittnNm)], ['도로접면', txt(c.roadSideCodeNm)], ['지형높이', txt(c.tpgrphHgCodeNm)], ['지형형상', txt(c.tpgrphFrmCodeNm)]]) : none(r.chr, '토지 특성 자료가 없습니다.'));
+  h += '<p class="small">소유자 이름과 토지이동 연혁은 이 자료에 나오지 않습니다.</p>';
+  out.push(['토지대장', h, '국토교통부 토지임야정보·토지특성정보(브이월드)']);
+
+  const lp = r.price.rows.slice().sort(byYear), area = r.lad.rows.length === 1 ? Number(r.lad.rows[0].lndpclAr) : 0;
+  h = lp.length ? tb(['기준', '공시일', '>공시지가(원/㎡)', '>전년 대비', ...(area ? ['>필지 전체(원)'] : [])], lp.map((x, i) => [ym(x), day(x.pblntfDe), num(x.pblntfPclnd), rate(lp, i, 'pblntfPclnd'), ...(area ? [num(Math.floor(x.pblntfPclnd * area))] : [])])) + (area ? `<p class="small">필지 전체 금액은 공시지가에 현재 면적 ${num(area)}㎡를 곱한 값입니다. 과거에 면적이 바뀐 땅은 당시 면적으로 다시 계산해야 합니다.</p>` : '') : none(r.price, '개별공시지가 자료가 없습니다.');
+  out.push(['개별공시지가', h, '국토교통부 개별공시지가정보(브이월드)']);
+
+  const hp = r.house.rows.slice().sort(byYear);
+  h = '<h3>개별주택가격 (단독·다가구)</h3>';
+  if (hp.length) { const g = {}; hp.forEach(x => (g[x.dongCode || ''] ||= []).push(x)); const ks = Object.keys(g); ks.forEach(k => h += (ks.length > 1 ? `<p>동 코드 ${txt(k)}</p>` : '') + tb(['기준', '>주택가격(원)', '>전년 대비', '>대지 전체(㎡)', '>대지 산정(㎡)', '>건물 전체(㎡)', '>건물 산정(㎡)'], g[k].map((x, i) => [ym(x), num(x.housePc), rate(g[k], i, 'housePc'), num(x.ladRegstrAr), num(x.calcPlotAr), num(x.buldAllTotAr), num(x.buldCalcTotAr)]))); }
+  else h += none(r.house, '개별주택가격 자료가 없습니다.');
+  h += '<h3>공동주택가격 (아파트·연립·다세대)</h3>';
+  if (!d.ho) h += '<p>동·호를 입력하면 조회합니다.</p>';
+  else { const g = {}; r.apt.rows.slice().sort(byYear).forEach(x => (g[[x.aphusNm, x.dongNm, x.hoNm, x.prvuseAr].join('|')] ||= []).push(x)); const ks = Object.keys(g); if (!ks.length) h += none(r.apt, '해당 동·호의 공동주택가격 자료가 없습니다.'); ks.forEach(k => { const x = g[k][0]; h += `<p>${txt(x.aphusNm)} ${txt(x.dongNm)}동 ${txt(x.hoNm)}호 · 전용 ${num(x.prvuseAr)}㎡</p>`.replace('동동', '동').replace('호호', '호') + tb(['기준', '>공동주택가격(원)', '>전년 대비'], g[k].map((y, i) => [ym(y), num(y.pblntfPc), rate(g[k], i, 'pblntfPc')])); }); }
+  out.push(['주택가격', h, '국토교통부 개별주택가격정보·공동주택가격정보(브이월드)']);
+  return out;
+}
+function show(d) {
+  cur = d; const ds = docs(d), at = d.at.toLocaleString('ko-KR', {timeZone: 'Asia/Seoul', dateStyle: 'medium', timeStyle: 'short'});
+  $('out').innerHTML = ds.map(([t, h, s], i) => `<section class="doc" id="d${i}"><div class="top"><h2>${t} 조회서</h2><p>${esc(d.jibun)}${d.road ? ' (' + esc(d.road) + ')' : ''}</p>${d.demo ? '<p class="sample">예시 화면입니다. 실제 부동산이 아닌 지어낸 값입니다.</p>' : ''}</div>${h}<p class="src">출처: ${s} · 조회: ${esc(at)} · 세주세무회계<br>조회 결과를 정리한 참고자료로 법적 효력이 없습니다.</p></section>`).join('');
+  $('pick').innerHTML = ds.map(([t], i) => `<label><input type="checkbox" data-i="${i}" checked>${t}</label>`).join('');
+  $('pick').onchange = mark; mark(); $('bar').hidden = false;
+}
+function mark() { const on = []; $('pick').querySelectorAll('input').forEach(c => { const s = $('d' + c.dataset.i); s.classList.toggle('off', !c.checked); s.classList.remove('last'); if (c.checked) on.push(s); }); if (on.length) on[on.length-1].classList.add('last'); $('pdf').disabled = !on.length; }
+$('pdf').onclick = () => { const t = document.title, n = [...$('pick').querySelectorAll('input:checked')].length; const one = n === 1 ? $('pick').querySelector('input:checked').parentNode.textContent : '부동산공부'; document.title = (cur.demo ? '예시_' : '') + one + '_' + cur.jibun.replace(/[\\/:*?"<>|]/g, ' ') + (cur.ho ? ' ' + (cur.dong ? cur.dong + '동 ' : '') + cur.ho + '호' : ''); addEventListener('afterprint', () => setTimeout(() => document.title = t, 500), {once: true}); window.print(); };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(cur.jibun); say('지번 주소를 복사했습니다.'); } catch (e) { say('복사하지 못했습니다. 주소: ' + cur.jibun, true); } };
+$('f').onsubmit = e => { e.preventDefault(); const q = $('q').value.trim(); q ? start(q) : say('주소를 입력해 주세요.', true); };
+
+/* ── 우편번호 창 ── */
+function fromDaum(d) {
+  const j = d.jibunAddress || d.autoJibunAddress, m = /(산\s*)?(\d+)(?:-(\d+))?\s*$/.exec(j || '');
+  if (!m || !/^\d{10}$/.test(d.bcode || '')) return null;
+  return {pnu: d.bcode + (m[1] ? '2' : '1') + m[2].padStart(4, '0') + (m[3] || '0').padStart(4, '0'), jibun: j, road: d.roadAddress || ''};
+}
+$('daum').onclick = () => {
+  const open = () => { $('post').hidden = false; $('post').innerHTML = ''; new daum.Postcode({width: '100%', height: 420, oncomplete: d => { const a = fromDaum(d); reset(); $('q').value = d.roadAddress || d.jibunAddress; a ? load(a, ++run) : say('이 주소는 지번을 확인하지 못했습니다. 지번으로 입력해 주세요.', true); }}).embed($('post')); };
+  if (window.daum && daum.Postcode) return open();
+  const s = document.createElement('script'); s.src = 'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js'; s.onload = open; s.onerror = () => { s.remove(); say('우편번호 창을 열지 못했습니다.', true); }; document.head.append(s);
+};
+
+/* ── 예시 ── */
+$('demo').onclick = () => {
+  run++; reset(); busy(false);
+  const pnu = '9999999999100120003', y = (f) => [2026, 2025, 2024].map((s, i) => ({pnu, stdrYear: String(s), stdrMt: '01', ...f(i)}));
+  show({demo: true, pnu, jibun: '예시시 예시구 예시동 12-3', road: '예시시 예시구 예시로 45', dong: '', ho: '', at: new Date(), r: {
+    recap: {rows: []}, title: {rows: [{mgmBldrgstPk: '1', regstrGbCdNm: '일반', regstrKindCdNm: '일반건축물', mainAtchGbCdNm: '주건축물', mainPurpsCdNm: '단독주택', etcPurps: '다가구주택(3가구)', strctCdNm: '철근콘크리트구조', roofCdNm: '(철근)콘크리트', platArea: 165.3, archArea: 98.5, totArea: 285.4, vlRatEstmTotArea: 240.2, bcRat: 59.59, vlRat: 145.31, grndFlrCnt: 3, ugrndFlrCnt: 1, heit: 9.8, hhldCnt: 0, fmlyCnt: 3, hoCnt: 0, pmsDay: '20010312', stcnsDay: '20010405', useAprDay: '20011120'}]},
+    floor: {rows: [['지하', '지1층', '창고', 45.2], ['지상', '1층', '다가구주택(1가구)', 80.2], ['지상', '2층', '다가구주택(1가구)', 80], ['지상', '3층', '다가구주택(1가구)', 80]].map(f => ({mgmBldrgstPk: '1', flrGbCdNm: f[0], flrNoNm: f[1], strctCdNm: '철근콘크리트구조', etcPurps: f[2], area: f[3]}))},
+    lad: {rows: [{pnu, regstrSeCodeNm: '토지대장', lndcgrCodeNm: '대', lndpclAr: '165.3', posesnSeCodeNm: '개인', cnrsPsnCo: '1', lastUpdtDt: '2026-12-01'}]},
+    chr: {rows: y(() => ({prposArea1Nm: '제2종일반주거지역', prposArea2Nm: '지정되지않음', ladUseSittnNm: '단독', roadSideCodeNm: '소로한면', tpgrphHgCodeNm: '평지', tpgrphFrmCodeNm: '세장형'}))},
+    price: {rows: y(i => ({pblntfPclnd: [5200000, 5000000, 4850000][i]}))}, house: {rows: y(i => ({housePc: [980000000, 942000000, 915000000][i], ladRegstrAr: 165.3, calcPlotAr: 165.3, buldAllTotAr: 285.4, buldCalcTotAr: 285.4}))}}});
+  say('예시 화면입니다. 실제 부동산이 아닙니다.');
+};
+</script></body></html>
