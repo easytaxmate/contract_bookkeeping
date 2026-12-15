@@ -375,9 +375,9 @@ function drawSim() {
       sum('post', '평가기간 뒤', addD(p.to0, 1), p.limit, '평가심의위원회 심의')])
       + '<p class="small">평가기간에 가액이 있으면 심의로 인정된 가액이 그보다 우선하지는 않습니다(서울고법 2024누57622). 평가기간에 가액이 없으면 평가기간 밖 거래로 과세될 위험이 커집니다.</p>';
     const ord = L => L.slice().sort((a, b) => (a.cand.length ? a.min : 1e18) - (b.cand.length ? b.min : 1e18) || a.gap - b.gap);
-    if (J.C.length) h += `<h3>요건에 맞거나 확인이 필요한 거래 ${J.C.length}건</h3>` + draw(ord(J.C));
+    if (J.C.length) h += `<h3>평가기간 거래 중 요건에 맞거나 확인이 필요한 거래 ${J.C.length}건</h3>` + draw(ord(J.C));
     const X = J.R.filter(o => o.zone === 'in' && ['면적', '가격', '해제'].includes(o.st));
-    if (X.length) h += `<h3>제외한 거래 ${X.length}건</h3>` + draw(X.slice(0, 20)) + (X.length > 20 ? '<p class="small">최근 20건만 표시했습니다.</p>' : '');
+    if (X.length) h += `<h3>평가기간 거래 중 제외한 거래 ${X.length}건</h3>` + draw(X.slice(0, 20)) + (X.length > 20 ? '<p class="small">최근 20건만 표시했습니다.</p>' : '');
     const NM = {pre: '평가기간 전 2년 이내 거래', late: '신고일 뒤 평가기간 거래', post: '평가기간 뒤 법정결정기한까지 거래'};
     OUT.forEach(z => { const L = ord(J.Z[z].C); h += `<h3>${NM[z]} ${L.length}건</h3>` + draw(L.slice(0, 60), true) + (L.length > 60 ? '<p class="small">앞의 60건만 표시했습니다.</p>' : ''); });
     if (OUT.length) h += '<p class="small">공시가 변동은 계약일에 고시돼 있던 이 집의 공동주택가격이 평가기준일까지 바뀐 비율입니다. 심의에서는 그사이 가격변동의 특별한 사정이 있었는지가 쟁점입니다. 시세가 크게 바뀌었다는 이유로 과세가 취소된 사례가 있습니다(조심2023서0411, 조심2024서2300).</p>';
