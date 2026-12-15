@@ -301,7 +301,9 @@ function judge(subj, units, trades, p, base) {
   const R = trades.map((t, i) => {
     const o = t.o || (t.o = {i}), a = Number(t.excluUseAr), date = t.dt.replace(/\./g, '-');
     Object.assign(o, {t, i, date, gap: Math.abs(days(base, date)), amt: Number(String(t.dealAmount).replace(/[,\s]/g, '')) * 10000, ad: (a - subj.area) / subj.area});
-    o.cand = units.filter(u => Math.abs(u.area - a) < 0.02 && u.floor === nz(t.floor, '층') && (!t.aptDong || u.dong === nz(t.aptDong, '동')));
+    const near = units.filter(u => Math.abs(u.area - a) < 0.02 && u.floor === nz(t.floor, '층')), tail = v => (/(\d+)$/.exec(nz(v, '동')) || [])[1];
+    o.cand = t.aptDong ? near.filter(u => u.dong === nz(t.aptDong, '동')) : near;
+    if (t.aptDong && !o.cand.length && tail(t.aptDong)) o.cand = near.filter(u => tail(u.dong) === tail(t.aptDong)); // 「OO아파트 제102」처럼 적힌 동
     const use = o.pick ? o.cand.filter(u => u.k === o.pick) : o.cand, pr = use.map(u => u.price);
     o.lo = Math.min(...pr); o.hi = Math.max(...pr);
     const df = pr.map(v => Math.abs(v - subj.price)), ok = df.filter(v => v * 100 <= subj.price * 5).length;
