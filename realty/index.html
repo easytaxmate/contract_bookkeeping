@@ -162,14 +162,17 @@ async function load(a, id) {
     await ready();
     const dong = $('dong').value.trim().replace(/동$/, ''), ho = $('ho').value.trim().replace(/호$/, '');
     const bld = (op, x = {}) => relay({a: 'bld', op, pnu: a.pnu, ...x}), P = a.pnu;
-    const job = {recap: bld('recap'), title: bld('title'), floor: bld('floor'), lad: ned('ladfrlList', P), chr: ned('getLandCharacteristics', P), price: ned('getIndvdLandPriceAttr', P), house: ned('getIndvdHousingPriceAttr', P)};
+    const job = {recap: bld('recap'), title: bld('title'), lad: ned('ladfrlList', P), chr: ned('getLandCharacteristics', P), price: ned('getIndvdLandPriceAttr', P), house: ned('getIndvdHousingPriceAttr', P)};
     if (ho) { // 대장마다 「101」과 「101동」 표기가 달라 두 가지로 찾습니다.
       const tries = async f => { for (const [d, h] of [[dong && dong + '동', ho + '호'], [dong, ho], [dong && dong + '동', ho], [dong, ho + '호']]) { const r = await f(d ? {dong: d, ho: h} : {ho: h}); if ((r.items || r).length) return r; } return []; };
       job.unit = tries(x => bld('unit', x)); job.apt = tries(x => ned('getApartHousingPriceAttr', P, {...(x.dong && {dongNm: x.dong}), hoNm: x.ho}));
     }
+    // 동이 많은 단지는 동을 지정했을 때만 층별 현황을 받습니다.
+    job.floor = job.title.then(t => t.items.length > 10 && !dong ? [] : bld('floor', t.items.length > 10 ? {dong} : {}));
+    job.floor.catch(() => {});
     const ks = Object.keys(job), rs = await Promise.allSettled(Object.values(job));
     if (id !== run) return;
-    const r = {}; ks.forEach((k, i) => r[k] = rs[i].status === 'fulfilled' ? (rs[i].value.items ? {rows: rs[i].value.items, total: rs[i].value.total} : {rows: rs[i].value}) : {rows: [], err: rs[i].reason.message});
+    const r = {}; ks.forEach((k, i) => r[k] = rs[i].status === 'fulfilled' ? (rs[i].value.items ? {rows: rs[i].value.items, more: rs[i].value.more} : {rows: rs[i].value}) : {rows: [], err: rs[i].reason.message});
     show({...a, dong, ho, at: new Date(), r});
     const bad = ks.filter(k => r[k].err).length;
     say(bad ? '일부 자료를 불러오지 못했습니다. 아래 붉은 글씨를 확인해 주세요.' : '조회를 마쳤습니다.', !!bad);
@@ -185,7 +188,7 @@ const ym = x => txt(x.stdrYear) + (has(x.stdrMt) ? '.' + esc(String(x.stdrMt).pa
 /* 같은 해 자료가 갱신일만 달리 여러 번 내려오므로 가장 늦게 갱신된 것만 남깁니다. */
 const latest = (rows, ...ks) => { const m = new Map(); rows.forEach(x => { const k = [x.stdrYear, Number(x.stdrMt) || 1, ...ks.map(f => x[f] || '')].join('|'), o = m.get(k); if (!o || String(x.lastUpdtDt || '') >= String(o.lastUpdtDt || '')) m.set(k, x); }); return [...m.values()].sort(byYear); };
 const rate = (l, i, k) => { const p = l[i+1] && Number(l[i+1][k]), c = Number(l[i][k]); return p && c ? ((c / p - 1) * 100).toFixed(2) + '%' : '-'; };
-const cut = x => x.total > x.rows.length ? `<p class="err">전체 ${num(x.total)}건 중 ${num(x.rows.length)}건만 표시했습니다.</p>` : '';
+const cut = x => x.more ? '<p class="err">자료가 많아 일부만 표시했습니다.</p>' : '';
 
 function docs(d) {
   const r = d.r, out = [];
@@ -194,7 +197,7 @@ function docs(d) {
   if (r.recap.err) h += none(r.recap);
   const ts = d.dong ? (r.title.rows.filter(b => String(b.dongNm || '').replace(/동$/, '').trim() === d.dong)) : r.title.rows, use = ts.length ? ts : r.title.rows;
   if (!use.length) h += none(r.title, '이 지번으로 등록된 건축물대장이 없습니다.');
-  const big = use.length > 5;
+  const big = use.length > 10;
   if (big) h += `<h3>표제부 ${num(use.length)}개 동 요약</h3>` + tb(['동', '구분', '주용도', '층수', '>연면적(㎡)', '사용승인일'], use.slice().sort((a, b) => String(a.dongNm || '').localeCompare(String(b.dongNm || ''), 'ko', {numeric: true})).map(b => [txt(b.dongNm), txt(b.mainAtchGbCdNm), txt(b.mainPurpsCdNm), `${num(b.grndFlrCnt)} / 지하 ${num(b.ugrndFlrCnt)}`, pos(b.totArea, ''), day(b.useAprDay)])) + '<p class="small">동을 입력해 다시 조회하면 그 동의 상세와 층별 현황이 나옵니다.</p>';
   else use.forEach(b => {
     h += `<h3>표제부${has(b.dongNm) ? ' · ' + txt(b.dongNm) : ''}${has(b.mainAtchGbCdNm) ? ' (' + txt(b.mainAtchGbCdNm) + ')' : ''}</h3>` + kv([['대장 종류', txt([b.regstrGbCdNm, b.regstrKindCdNm].filter(has).join(' · '))], ['건물명', txt(b.bldNm)], ['주용도', txt(b.mainPurpsCdNm)], ['기타용도', txt(b.etcPurps)], ['주구조', txt(b.strctCdNm)], ['지붕', txt(b.roofCdNm)], ['대지면적', pos(b.platArea, '㎡')], ['건축면적', pos(b.archArea, '㎡')], ['연면적', pos(b.totArea, '㎡')], ['용적률 산정 연면적', pos(b.vlRatEstmTotArea, '㎡')], ['건폐율', pos(b.bcRat, '%')], ['용적률', pos(b.vlRat, '%')], ['층수', `지상 ${num(b.grndFlrCnt)}층 / 지하 ${num(b.ugrndFlrCnt)}층`], ['높이', pos(b.heit, 'm')], ['세대 / 가구 / 호', [b.hhldCnt, b.fmlyCnt, b.hoCnt].map(v => num(v)).join(' / ')], ['허가일', day(b.pmsDay)], ['착공일', day(b.stcnsDay)], ['사용승인일', day(b.useAprDay)], ...(Number(b.bylotCnt) ? [['외 필지 수', num(b.bylotCnt, '필지')], ['', '']] : [])]);
