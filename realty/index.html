@@ -347,7 +347,7 @@ function drawSim() {
   } else {
     const J = judge(subj, S.units, S.mine, p, S.base);
     const dif = o => o.cand.length ? (o.min === o.max ? pct(o.min / subj.price) : pct(o.min / subj.price) + ' ~ ' + pct(o.max / subj.price)) : '-';
-    const who = o => place(o.t) + (o.cand.length > 1 ? `<br><select data-o="${o.i}" aria-label="호수 선택"><option value="">호수 선택</option>${o.cand.map(u => `<option value="${esc(u.k)}"${o.pick === u.k ? ' selected' : ''}>${esc(u.dong)}동 ${esc(u.ho)}호 (${num(u.price)})</option>`).join('')}</select>` : o.cand.length ? ' ' + esc(o.cand[0].ho) + '호' : '');
+    const who = o => place(o.t) + (o.cand.length > 1 && (o.self || o.cand.some(u => u.price !== o.cand[0].price)) ? `<br><select data-o="${o.i}" aria-label="호수 선택"><option value="">호수 선택</option>${o.cand.map(u => `<option value="${esc(u.k)}"${o.pick === u.k ? ' selected' : ''}>${esc(u.dong)}동 ${esc(u.ho)}호 (${num(u.price)})</option>`).join('')}</select>` : o.cand.length === 1 ? ' ' + esc(o.cand[0].ho) + '호' : '');
     const ver = {충족: '충족', 확인: '호수에 따라 다름', 미확인: '가격 확인 안 됨', 면적: '면적 5% 초과', 가격: '가격 5% 초과', 해제: '계약 해제'};
     const draw = L => tb(['계약일', '동·층', '>전용(㎡)', '>공동주택가격(원)', '>가격 차이', '>기준일과', '>거래금액(원)', '판정'], L.map(o => [o.t.dt, who(o), num(o.t.excluUseAr), o.cand.length ? (o.lo === o.hi ? num(o.lo) : num(o.lo) + ' ~ ' + num(o.hi)) : '-', dif(o), o.gap + '일', num(o.amt), ver[o.st] + (o.self ? '<br>이 집일 수 있음' : '') + (o.t.dealingGbn === '직거래' ? '<br>직거래' : '')]));
     h += '<h3>검토 결과</h3><div class="best">';
@@ -355,6 +355,8 @@ function drawSim() {
     else if (J.value) h += `<p><b>우선 검토할 유사매매사례가액: ${num(J.value)}원</b></p><p>${J.pick.map(o => o.t.dt + ' 계약, ' + place(o.t)).join(' / ')}${J.pick.length > 1 ? ' (기준일과 거리가 같아 평균)' : ''}. 공동주택가격 차이가 가장 작은 거래 ${J.cont.length}건 중 평가기준일에 가장 가깝습니다.</p>`;
     else if (J.cont.length) h += `<p><b>아직 하나로 정할 수 없습니다.</b></p><p>공개 자료에는 호수가 나오지 않습니다. 아래 ${J.open.length}건의 공동주택가격이 호수에 따라 달라지므로, 등기사항증명서 등으로 호수를 확인해 표에서 골라 주세요. 고르면 바로 다시 계산합니다.</p><p>${J.open.slice(0, 12).map(o => o.t.dt + ' ' + place(o.t)).join(' / ')}${J.open.length > 12 ? ' 외 ' + (J.open.length - 12) + '건' : ''}</p>`;
     else h += '<p><b>평가기간에 요건에 맞는 거래가 없습니다.</b></p><p>아래 「평가기간 밖 거래」가 있으면 평가심의위원회 심의 대상이 될 수 있는지 검토해 주세요.</p>';
+    const may = J.C.filter(o => o.self === 1);
+    if (may.length && !J.self.length) h += `<p class="err">${may.map(o => o.t.dt).join(', ')} 거래는 이 집 자체의 거래일 수 있습니다. 맞다면 그 가액이 먼저이니 등기사항증명서로 확인해 주세요.</p>`;
     h += '</div>';
     const ord = L => L.slice().sort((a, b) => (a.cand.length ? a.min : 1e18) - (b.cand.length ? b.min : 1e18) || a.gap - b.gap);
     if (J.C.length) h += `<h3>요건에 맞거나 확인이 필요한 거래 ${J.C.length}건</h3>` + draw(ord(J.C));
@@ -362,8 +364,8 @@ function drawSim() {
     if (X.length) h += `<h3>제외한 거래 ${X.length}건</h3>` + draw(X.slice(0, 20)) + (X.length > 20 ? '<p class="small">최근 20건만 표시했습니다.</p>' : '');
     const O = J.R.filter(o => o.zone === 'out' && ['충족', '확인', '미확인'].includes(o.st)).sort((a, b) => a.gap - b.gap);
     h += `<h3>평가기간 밖 거래 (참고)</h3><p class="small">${dot(p.from2)} ~ ${dot(S.filed && S.filed < p.limit ? S.filed : p.limit)} 중 평가기간을 뺀 기간입니다. 가격변동의 특별한 사정이 없고 평가심의위원회 심의를 거친 경우에만 시가에 포함될 수 있습니다.</p>` + (O.length ? draw(O.slice(0, 20)) + (O.length > 20 ? `<p class="small">기준일에 가까운 20건만 표시했습니다(전체 ${O.length}건).</p>` : '') : '<p>요건에 맞는 거래가 없습니다.</p>');
-    const F = J.R.filter(o => o.zone === 'late').length;
-    if (F) h += `<p class="small">신고일 뒤에 계약한 거래 ${F}건은 뺐습니다(시행령 §49④).</p>`;
+    const F = J.R.filter(o => o.zone === 'late' && ['충족', '확인', '미확인'].includes(o.st)).length;
+    if (F) h += `<p class="small">면적·가격이 비슷하지만 신고일 뒤에 계약한 거래 ${F}건은 뺐습니다(시행령 §49④).</p>`;
   }
   const late = S.today < addM(p.to, 1);
   h += '<h3>판정 기준</h3>' + tb(['항목', '기준', '근거'], [
