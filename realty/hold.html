@@ -54,14 +54,14 @@ table.bd tr.fin td{border-top:2px solid var(--navy);font-weight:800;color:var(--
 <header class="hd"><div><div class="eyebrow">모의계산 · 종합부동산세(주택분)</div><h1>종합부동산세 간이세액계산</h1></div><div class="lead">개인이 보유한 주택의 공시가격 합계로 주택분 종합부동산세와 농어촌특별세를 어림합니다. 재산세 공제와 1세대1주택자 세액공제를 반영합니다.</div></header>
 <div class="card rx" id="rx"><h2>부동산 조회에서 가져오기</h2><div id="rxb"><p class="m">보유 주택을 하나씩 조회해 「종부세에 이 주택 담기」를 누르면, 공시가격을 합산하는 화면이 새 탭에서 열립니다.</p><a class="lk" href="https://easytaxmate.github.io/contract_bookkeeping/realty/" target="_blank" rel="noopener noreferrer">부동산 공부 조회 열기</a></div></div>
 <div class="grid">
-<section><div class="card"><h2>입력</h2><div class="f"><label for="total">주택 공시가격 합계</label><div class="u"><input type="text" inputmode="numeric" class="num" id="total" value="" autocomplete="off"><span>원</span></div><div class="hint">과세기준일(6월 1일) 현재, 합산배제 주택 제외</div></div><label class="chk"><input type="checkbox" id="one"><span>1세대 1주택자 (기본공제 12억원)</span></label><div id="multiBox"><div class="f"><label for="cnt">보유 주택 수</label><select id="cnt"><option value="2">2주택 이하</option><option value="3">3주택 이상</option></select></div></div><div id="oneBox" class="sub"><div class="row2"><div class="f"><label for="age">만 나이</label><div class="u"><input type="text" inputmode="numeric" class="num" id="age" value="0" autocomplete="off"><span>세</span></div></div><div class="f"><label for="hold">보유기간</label><div class="u"><input type="text" inputmode="numeric" class="num" id="hold" value="0" autocomplete="off"><span>년</span></div></div></div><div class="hint" style="margin:-6px 0 8px">고령자 20~40% + 장기보유 20~50%, 합계 최대 80%</div></div><div class="f"><label for="prop">주택분 재산세 고지세액 (선택)</label><div class="u"><input type="text" inputmode="numeric" class="num" id="prop" value="" autocomplete="off"><span>원</span></div><div class="hint">비우면 표준세율로 추정 — 세부담상한·도시지역분 제외</div></div><div class="btns"><button type="button" class="btn" id="reset">초기화</button></div></div></section>
+<section><div class="card"><h2>입력</h2><div class="f"><label for="total">주택 공시가격 합계</label><div class="u"><input type="text" inputmode="numeric" class="num" id="total" value="" autocomplete="off"><span>원</span></div><div class="hint">과세기준일(6월 1일) 현재, 합산배제 주택 제외</div></div><label class="chk"><input type="checkbox" id="cpl"><span>부부 공동명의 1주택 (따로 낼 때와 한 사람으로 신청할 때 비교)</span></label><div id="cplBox" class="sub hide"><div class="row2"><div class="f"><label for="cs">본인 지분</label><div class="u"><input type="text" inputmode="numeric" class="num" id="cs" value="50" autocomplete="off"><span>%</span></div></div><div class="f"></div></div><div class="row2"><div class="f"><label for="a1">본인 만 나이</label><div class="u"><input type="text" inputmode="numeric" class="num" id="a1" value="0" autocomplete="off"><span>세</span></div></div><div class="f"><label for="h1">본인 보유기간</label><div class="u"><input type="text" inputmode="numeric" class="num" id="h1" value="0" autocomplete="off"><span>년</span></div></div></div><div class="row2"><div class="f"><label for="a2">배우자 만 나이</label><div class="u"><input type="text" inputmode="numeric" class="num" id="a2" value="0" autocomplete="off"><span>세</span></div></div><div class="f"><label for="h2">배우자 보유기간</label><div class="u"><input type="text" inputmode="numeric" class="num" id="h2" value="0" autocomplete="off"><span>년</span></div></div></div><div class="hint">공시가격 칸에는 집 전체 가격을 넣습니다.</div></div><label class="chk" id="oneL"><input type="checkbox" id="one"><span>1세대 1주택자 (기본공제 12억원)</span></label><div id="multiBox"><div class="f"><label for="cnt">보유 주택 수</label><select id="cnt"><option value="2">2주택 이하</option><option value="3">3주택 이상</option></select></div></div><div id="oneBox" class="sub"><div class="row2"><div class="f"><label for="age">만 나이</label><div class="u"><input type="text" inputmode="numeric" class="num" id="age" value="0" autocomplete="off"><span>세</span></div></div><div class="f"><label for="hold">보유기간</label><div class="u"><input type="text" inputmode="numeric" class="num" id="hold" value="0" autocomplete="off"><span>년</span></div></div></div><div class="hint" style="margin:-6px 0 8px">고령자 20~40% + 장기보유 20~50%, 합계 최대 80%</div></div><div class="f"><label for="prop">주택분 재산세 고지세액 (선택)</label><div class="u"><input type="text" inputmode="numeric" class="num" id="prop" value="" autocomplete="off"><span>원</span></div><div class="hint">비우면 표준세율로 추정 — 세부담상한·도시지역분 제외</div></div><div class="f"><label for="prev">직전 연도 공시가격 합계 (선택)</label><div class="u"><input type="text" inputmode="numeric" class="num" id="prev" value="" autocomplete="off"><span>원</span></div><div class="hint">같은 주택의 작년 공시가격. 넣으면 세부담상한(150%)을 계산합니다.</div></div><div class="btns"><button type="button" class="btn" id="reset">초기화</button></div></div></section>
 <section>
 <div class="total"><div class="k" id="totK"></div><div class="v" id="totV">0원</div></div>
 <div class="chips" id="chips"></div>
 <div class="warn hide" id="warn"></div>
 <div class="card" style="margin-top:14px"><h2>계산 내역</h2><table class="bd"><tbody id="rows"></tbody></table></div>
 <div class="card"><h2>참고</h2><ul class="notes" id="notes"></ul>
-<div class="basis">근거: 종합부동산세법 제8조, 제9조, 시행령 제2조의4(공정시장가액비율 60%), 제4조의3, 지방세법 제111조 제1항 제3호, 시행령 제109조, 농어촌특별세법 제5조 제1항 제8호<br>모의계산 결과는 입력값만으로 계산한 참고용 금액이며, 실제 신고·결정세액과 다를 수 있습니다.</div></div>
+<div class="basis">근거: 종합부동산세법 제8조, 제9조, 제10조, 제10조의2, 시행령 제2조의4(공정시장가액비율 60%), 제4조의3, 제5조, 제5조의2, 지방세법 제111조 제1항 제3호, 시행령 제109조, 농어촌특별세법 제5조 제1항 제8호<br>모의계산 결과는 입력값만으로 계산한 참고용 금액이며, 실제 신고·결정세액과 다를 수 있습니다.</div></div>
 </section></div></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -89,57 +89,68 @@ function render(r){
 const BR1=[[3e8,50],[6e8,70],[12e8,100],[25e8,130],[50e8,150],[94e8,200],[INF,270]];
 const BR3=[[3e8,50],[6e8,70],[12e8,100],[25e8,200],[50e8,300],[94e8,400],[INF,500]];
 const BRP=[[6e7,10],[1.5e8,15],[3e8,25],[INF,40]];
-function sync(){$('oneBox').classList.toggle('hide',!C('one'));$('multiBox').classList.toggle('hide',C('one'));}
-function calc(){
-  const total=N('total'),one=C('one'),three=!one&&V('cnt')==='3',rows=[],notes=[];
-  const bd=one?12e8:9e8,base=Math.max(0,Math.floor((total-bd)*6/10));
-  rows.push(['공시가격 합계',total],['기본공제',-Math.min(bd,total),'m',one?'1세대1주택자 12억원':'9억원'],['× 공정시장가액비율','60%','m'],['과세표준',base,'st']);
-  const br=three?BR3:BR1,gross=prog(base,br);
-  rows.push(['종부세 산출세액',gross,'',three?'3주택 이상 0.5~5.0%':'2주택 이하 0.5~2.7%']);
-  const ratio=one?(total<=3e8?43:total<=6e8?44:45):60;
-  const pBase=Math.floor(total*ratio/100),pStd=prog(pBase,BRP),A=N('prop')||pStd;
-  const numer=Math.floor(Math.floor(base*ratio/100)*40/10000);
-  const cr=pStd>0?Math.min(A,Math.floor(A*numer/pStd)):0;
-  rows.push(['공제할 재산세액',-cr,'m',(N('prop')?'고지세액 ':'추정 재산세 ')+W(A)+' × 종부세 과세표준분 비율']);
-  const c1=gross-cr;let od=0;
-  if(one){
-    const age=N('age'),hold=N('hold');
-    const ar=age>=70?40:age>=65?30:age>=60?20:0,hr=hold>=15?50:hold>=10?40:hold>=5?20:0,r=Math.min(80,ar+hr);
-    od=Math.floor(c1*r/100);
-    rows.push(['1세대1주택자 세액공제',-od,'m','고령자 '+ar+'% + 장기보유 '+hr+'%'+(ar+hr>80?' → 80% 한도':'')]);
-  }
-  const tax=Math.max(0,c1-od),nong=Math.floor(tax*20/100),tot=tax+nong;
-  rows.push(['종합부동산세',tax,'st'],['농어촌특별세',nong,'m','종부세의 20%'],['합계',tot,'fin']);
-  notes.push('세부담상한(직전 연도 총세액의 150%)은 반영하지 않았습니다(제10조).',
-    '재산세는 '+(one?'1세대1주택 특례 공정시장가액비율('+ratio+'%)':'공정시장가액비율 60%')+'와 표준세율로 추정했습니다. 여러 채를 보유하면 주택별로 계산하므로 실제 고지액과 다를 수 있어, 고지서 금액 입력을 권합니다.',
-    '법인 보유 주택, 토지분(종합합산·별도합산) 종부세는 이 계산기 대상이 아닙니다.');
-  return {total:tot,totalLabel:'종합부동산세 + 농어촌특별세',rows,notes,
-    chips:[['과세표준',W(base)],['재산세 공제',W(cr)],['적용 최고세율',base?P(marg(base,br)):'-']]};
+function sync(){const c=C('cpl');$('cplBox').classList.toggle('hide',!c);$('oneL').classList.toggle('hide',c);$('oneBox').classList.toggle('hide',c||!C('one'));$('multiBox').classList.toggle('hide',c||C('one'));}
+const ratioOf=(v,one)=>one?(v<=3e8?43:v<=6e8?44:45):60;
+/* 주택 하나의 재산세 추정: 집 전체 세액을 구해 지분만큼 나눈다 */
+const propOf=(H,one)=>H.reduce((s,x)=>s+Math.floor(prog(Math.floor(x.v*ratioOf(x.v,one)/100),BRP)*x.s),0);
+/* H=[{v:집 전체 공시가격, s:지분}], 종부세법 제8조·제9조, 시행령 제4조의3 */
+function core(H,o){const one=o.one,total=H.reduce((s,x)=>s+Math.floor(x.v*x.s),0),bd=one?12e8:9e8,base=Math.max(0,Math.floor((total-bd)*6/10)),gross=prog(base,o.three?BR3:BR1);
+  const ph=one||o.ph,rt=ratioOf(ph&&H.length===1?H[0].v:total,ph),pStd=prog(Math.floor(total*rt/100),BRP),est=propOf(H,ph),A=o.prop||est;
+  const cr=pStd>0?Math.min(gross,A,Math.floor(A*Math.floor(Math.floor(base*rt/100)*40/10000)/pStd)):0,c1=gross-cr;
+  const ar=one?(o.age>=70?40:o.age>=65?30:o.age>=60?20:0):0,hr=one?(o.hold>=15?50:o.hold>=10?40:o.hold>=5?20:0):0,od=Math.floor(c1*Math.min(80,ar+hr)/100);
+  return{total,bd,base,gross,rt,est,A,cr,c1,ar,hr,od,tax:Math.max(0,c1-od),one,three:o.three};}
+/* 세부담상한: 제10조, 시행령 제5조. 재산세+종부세가 직전 연도의 150%를 넘는 부분을 종부세에서 뺀다 */
+function capped(H,P,o){const c=core(H,o);c.over=0;if(P){const q=core(P,{...o,prop:0,age:Math.max(0,(o.age||0)-1),hold:Math.max(0,(o.hold||0)-1)});c.prevTot=q.A+q.tax;c.lim=Math.floor(c.prevTot*150/100);c.over=Math.min(c.tax,Math.max(0,c.A+c.tax-c.lim));}
+  c.fin=c.tax-c.over;c.nong=Math.floor(c.fin*20/100);c.all=c.fin+c.nong;return c;}
+function houses(){const t=N('total'),p=N('prev'),L=typeof RX!=='undefined'?RX.filter(x=>!x.ex&&x.years[rxY]):[];
+  if(L.length&&L.reduce((s,x)=>s+rxV(x),0)===t){const H=L.map(x=>({v:x.years[rxY],s:rxS(x)})),full=rxY-1>=2023&&L.every(x=>x.years[rxY-1]);const P=full&&L.reduce((s,x)=>s+Math.floor(x.years[rxY-1]*rxS(x)),0)===p?L.map(x=>({v:x.years[rxY-1],s:rxS(x)})):null;return{H,P:P||(p?[{v:p,s:1}]:null)};}
+  return{H:t?[{v:t,s:1}]:[],P:p?[{v:p,s:1}]:null};}
+function lines(c,o){const rows=[['공시가격 합계',c.total],['기본공제',-Math.min(c.bd,c.total),'m',c.one?'1세대1주택자 12억원':'9억원'],['× 공정시장가액비율','60%','m'],['과세표준',c.base,'st'],['종부세 산출세액',c.gross,'',c.three?'3주택 이상 0.5~5.0%':'2주택 이하 0.5~2.7%'],['공제할 재산세액',-c.cr,'m',(o.prop?'고지세액 ':'추정 재산세 ')+W(c.A)+' × 종부세 과세표준분 비율']];
+  if(c.one)rows.push(['1세대1주택자 세액공제',-c.od,'m','고령자 '+c.ar+'% + 장기보유 '+c.hr+'%'+(c.ar+c.hr>80?' → 80% 한도':'')]);
+  if(c.lim!=null)rows.push(['세부담상한 초과액',-c.over,'m','직전 연도 추정 총세액 '+W(c.prevTot)+' × 150% = '+W(c.lim)]);
+  rows.push(['종합부동산세',c.fin,'st'],['농어촌특별세',c.nong,'m','종부세의 20%'],['합계',c.all,'fin']);return rows;}
+const chipsOf=c=>[['과세표준',W(c.base)],['재산세 공제',W(c.cr)],['적용 최고세율',c.base?P(marg(c.base,c.three?BR3:BR1)):'-']];
+function calc(){const {H,P:PV}=houses(),notes=[],warn=[];
+  if(!N('prev'))notes.push('직전 연도 공시가격이 없어 세부담상한(150%)을 계산하지 않았습니다(제10조).');else notes.push('세부담상한은 작년에도 같은 주택을 같은 지분으로 가진 것으로 보고 추정했습니다(시행령 제5조 제2항).');
+  notes.push('재산세는 주택마다 표준세율로 추정했습니다(1세대1주택 특례 공정시장가액비율 43~45%, 그 밖 60%). 과세표준상한과 조례 세율은 반영하지 않았으니 고지서 금액 입력을 권합니다.','합산배제 임대주택 등은 요건을 갖추고 9월 16일~30일에 신고해야 빠집니다(제8조 제2항·제3항).','법인 보유 주택, 토지분 종부세는 이 계산기 대상이 아닙니다.');
+  if(C('cpl')){const t=N('total'),p=N('prev'),s=Math.min(100,N('cs'))/100,pr=N('prop'),mk=(sh,o)=>capped(t?[{v:t,s:sh}]:[],p?[{v:p,s:sh}]:null,o),o1={prop:Math.floor(pr*s),ph:true},o2={prop:pr-Math.floor(pr*s),ph:true};
+    const x1=mk(s,o1),x2=mk(1-s,o2),sep=x1.all+x2.all,q1=mk(1,{one:true,age:N('a1'),hold:N('h1'),prop:pr}),q2=mk(1,{one:true,age:N('a2'),hold:N('h2'),prop:pr}),self=q1.all<=q2.all,q=self?q1:q2,low=Math.min(sep,q.all);
+    if(typeof RX!=='undefined'&&RX.filter(x=>!x.ex).length>1)warn.push('주택을 두 채 이상 담았습니다. 이 특례는 부부가 한 채만 가진 경우에만 쓸 수 있습니다.');
+    if(typeof RX!=='undefined'&&RX.some(x=>!x.ex&&rxS(x)<1))warn.push('위 표의 지분을 1/1로 바꿔 주세요. 이 비교는 집 전체 가격으로 계산합니다.');
+    if(!(s>0&&s<1))warn.push('본인 지분을 1~99%로 넣어 주세요.');
+    notes.unshift('특례는 9월 16일~30일에 신청합니다(제10조의2). 부부가 합의해 정한 한 사람의 나이와 보유기간으로 공제합니다(시행령 제5조의2 제3항·제8항).','각자 낼 때도 재산세는 같은 세대의 1주택으로 보아 특례비율로 추정했습니다(지방세법 시행령 제110조의2 제4항 단서).','부부 모두 거주자이고, 세대원이 다른 주택을 갖고 있지 않아야 합니다.');
+    return{total:low,totalLabel:sep===q.all?'두 방법의 세액이 같습니다':sep<q.all?'각자 내는 편이 적습니다':'한 사람으로 신청하는 편이 적습니다',warn,notes,
+      rows:[['① 각자 납부 (9억원씩 공제)',sep,'st'],['본인',x1.all,'m','과세표준 '+W(x1.base)],['배우자',x2.all,'m','과세표준 '+W(x2.base)],['② 공동명의 1주택자 특례 신청',q.all,'st',(self?'본인':'배우자')+'을 납세의무자로 할 때'],['본인으로 신청',q1.all,'m','공제율 '+Math.min(80,q1.ar+q1.hr)+'%'],['배우자로 신청',q2.all,'m','공제율 '+Math.min(80,q2.ar+q2.hr)+'%'],['두 방법의 차이',Math.abs(sep-q.all),'fin'],['— 특례 신청 계산 내역 —','', 'm'],...lines(q,{prop:pr}).map(x=>x[2]==='fin'?[x[0],x[1],'st',x[3]]:x)],
+      chips:[['각자 납부',W(sep)],['특례 신청',W(q.all)],['차이',W(Math.abs(sep-q.all))]]};}
+  const o={one:C('one'),three:!C('one')&&V('cnt')==='3',age:N('age'),hold:N('hold'),prop:N('prop')},c=capped(H,PV,o);
+  return{total:c.all,totalLabel:'종합부동산세 + 농어촌특별세',rows:lines(c,o),notes,warn,chips:chipsOf(c)};
 }
 function run(){try{render(calc());}catch(err){console.error(err);}}
 
-/* 부동산 공부 조회에서 담은 주택 (같은 주소의 브라우저 저장소에 있을 때만) */
-let RX=[],rxY=0;
-const rxV=x=>Math.floor((x.years[rxY]||0)*rxS(x));
+/* 부동산 공부 조회에서 담은 주택 */
+/*  (같은 주소의 브라우저 저장소에 있을 때만) */
+var RX=[],rxY=0;
+const rxV=x=>x.ex?0:Math.floor((x.years[rxY]||0)*rxS(x));
 function rxS(x){const n=x.n==null?1:x.n,d=x.d==null?1:x.d;return n>0&&d>0&&n<=d?n/d:1;}
 function rxSave(){try{RX.length?localStorage.setItem('tm.realty.hold',JSON.stringify({at:Date.now(),list:RX})):localStorage.removeItem('tm.realty.hold');}catch(e){}}
 function rxLoad(){try{const o=JSON.parse(localStorage.getItem('tm.realty.hold'));RX=o&&Date.now()-o.at<432e5&&Array.isArray(o.list)?o.list:[];}catch(e){RX=[];}
   if(RX.length){const Y=rxYs();if(!Y.includes(rxY))rxY=Y[0];rxPut();}}
-const rxYs=()=>[...new Set(RX.flatMap(x=>Object.keys(x.years).map(Number)))].sort((a,b)=>b-a);
-function rxPut(){$('total').value=RX.length?RX.reduce((s,x)=>s+rxV(x),0).toLocaleString('ko-KR'):'';$('cnt').value=RX.length>=3?'3':'2';rxDraw();}
+const rxYs=()=>[...new Set(RX.flatMap(x=>Object.keys(x.years).map(Number)))].filter(y=>y>=2023).sort((a,b)=>b-a);
+function rxPut(){$('total').value=RX.length?RX.reduce((s,x)=>s+rxV(x),0).toLocaleString('ko-KR'):'';const L=RX.filter(x=>!x.ex),pv=rxY-1>=2023&&L.length&&L.every(x=>!x.years[rxY]||x.years[rxY-1])?L.reduce((s,x)=>s+Math.floor((x.years[rxY]?x.years[rxY-1]:0)*rxS(x)),0):0;$('prev').value=pv?pv.toLocaleString('ko-KR'):'';$('cnt').value=L.length>=3?'3':'2';rxDraw();}
 function rxDraw(){if(!RX.length){$('rxb').innerHTML='<p class="m">담은 주택이 없습니다.</p>';return;}
-  const miss=RX.filter(x=>!x.years[rxY]),w=[];
+  const miss=RX.filter(x=>!x.ex&&!x.years[rxY]),w=[];
   if(miss.length)w.push(rxY+'년 공시가격이 없는 주택 '+miss.length+'채는 합계에서 빠졌습니다.');
-  if(C('one')&&RX.length>1)w.push('주택을 '+RX.length+'채 담았습니다. 1세대 1주택자 특례(일시적 2주택·상속주택·지방 저가주택 등)에 해당하는지 확인해 주세요.');
+  if(C('one')&&RX.filter(x=>!x.ex).length>1)w.push('주택을 '+RX.filter(x=>!x.ex).length+'채 담았습니다. 1세대 1주택자 특례(일시적 2주택·상속주택·지방 저가주택 등)에 해당하는지 확인해 주세요.');
   if(RX.some(x=>x.multi))w.push('한 지번에 개별주택가격이 여러 건인 주택은 합계로 담았습니다. 주택 수를 확인해 주세요.');
   if(RX.some(x=>x.n>x.d||x.n===0||x.d===0))w.push('지분은 분자가 분모보다 크지 않게 넣어 주세요. 잘못 넣은 주택은 전체 지분으로 계산했습니다.');
   if(RX.some(x=>rxS(x)<1))w.push('공동 소유 주택도 소유자마다 1주택으로 셉니다(시행령 제4조의3 제3항 제1호).');
   $('rxb').innerHTML='<p class="m">과세 연도 <select id="rxY" aria-label="과세 연도">'+rxYs().map(y=>'<option'+(y===rxY?' selected':'')+'>'+y+'</option>').join('')+'</select> 과세기준일 6월 1일</p>'
-  +'<div class="sc"><table><thead><tr><th>주택</th><th class="r">공시가격</th><th class="r">지분</th><th class="r">반영액</th><th></th></tr></thead><tbody>'
-  +RX.map((x,i)=>'<tr><td>'+esc(x.title)+'</td><td class="r">'+(x.years[rxY]?W(x.years[rxY]):'없음')+'</td><td class="r"><input type="text" inputmode="numeric" class="sh" data-p="n" data-i="'+i+'" aria-label="지분 분자" value="'+(x.n==null?1:x.n)+'"> / <input type="text" inputmode="numeric" class="sh" data-p="d" data-i="'+i+'" aria-label="지분 분모" value="'+(x.d==null?1:x.d)+'"></td><td class="r">'+W(rxV(x))+'</td><td class="r"><button type="button" class="btn x" data-x="'+i+'">빼기</button></td></tr>').join('')+'</tbody></table></div>'
-  +w.map(n=>'<p class="m w">'+esc(n)+'</p>').join('')+'<p class="m">한 사람이 가진 주택만 담아 주세요. 종부세는 사람별로 계산합니다. 세율과 공제는 현행 기준이며, 지난 연도는 당시 기준과 다를 수 있습니다.</p>';
+  +'<div class="sc"><table><thead><tr><th>주택</th><th class="r">공시가격</th><th class="r">지분</th><th>합산배제</th><th class="r">반영액</th><th></th></tr></thead><tbody>'
+  +RX.map((x,i)=>'<tr><td>'+esc(x.title)+'</td><td class="r">'+(x.years[rxY]?W(x.years[rxY]):'없음')+'</td><td class="r"><input type="text" inputmode="numeric" class="sh" data-p="n" data-i="'+i+'" aria-label="지분 분자" value="'+(x.n==null?1:x.n)+'"> / <input type="text" inputmode="numeric" class="sh" data-p="d" data-i="'+i+'" aria-label="지분 분모" value="'+(x.d==null?1:x.d)+'"></td><td><input type="checkbox" class="ex" data-e="'+i+'" aria-label="합산배제"'+(x.ex?' checked':'')+'></td><td class="r">'+W(rxV(x))+'</td><td class="r"><button type="button" class="btn x" data-x="'+i+'">빼기</button></td></tr>').join('')+'</tbody></table></div>'
+  +w.map(n=>'<p class="m w">'+esc(n)+'</p>').join('')+'<p class="m">한 사람이 가진 주택만 담아 주세요. 종부세는 사람별로 계산합니다. 2023년부터는 기본공제·세율·공정시장가액비율이 같아 그 연도까지만 고를 수 있습니다.</p>';
   $('rxY').onchange=e=>{rxY=+e.target.value;rxPut();run();};
   $('rxb').querySelectorAll('input.sh').forEach(e=>e.onchange=()=>{const x=RX[e.dataset.i];x.n=x.n==null?1:x.n;x.d=x.d==null?1:x.d;x[e.dataset.p]=parseInt(e.value,10)||0;rxSave();setTimeout(()=>{const f=document.activeElement&&document.activeElement.dataset,q=f&&f.p?'input[data-i="'+f.i+'"][data-p="'+f.p+'"]':'';rxPut();run();if(q&&$('rxb').querySelector(q)){const t=$('rxb').querySelector(q);t.focus();t.select();}},0);});
+  $('rxb').querySelectorAll('input.ex').forEach(e=>e.onchange=()=>{RX[e.dataset.e].ex=e.checked;rxSave();setTimeout(()=>{rxPut();run();},0);});
   $('rxb').querySelectorAll('button[data-x]').forEach(e=>e.onclick=()=>{RX.splice(+e.dataset.x,1);rxSave();rxPut();run();});}
 const run0=run;run=function(){run0();if(RX.length&&!(window.event&&window.event.target&&window.event.target.classList&&window.event.target.classList.contains('sh')))rxDraw();};
 addEventListener('storage',e=>{if(e.key==='tm.realty.hold'){rxLoad();run();}});rxLoad();

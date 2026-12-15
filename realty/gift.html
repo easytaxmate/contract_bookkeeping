@@ -49,19 +49,19 @@ table.bd tr.fin td{border-top:2px solid var(--navy);font-weight:800;color:var(--
 .hide{display:none}
 @media(max-width:880px){.grid{grid-template-columns:1fr}.lead{text-align:left}.hd{flex-direction:column;align-items:flex-start}}
 @media print{body{background:#fff}.btns{display:none}.grid{grid-template-columns:1fr 1.4fr}}
-</style><style data-tm-realty>.rx{margin-bottom:14px}.rx table{width:100%;border-collapse:collapse;font-size:14px}.rx th,.rx td{padding:7px 6px;border-bottom:1px solid #dfe5ee;text-align:left;vertical-align:top}.rx .r{text-align:right;white-space:nowrap}.rx tr.on td{background:#eef5fc;font-weight:600}.grid>section,.rx{min-width:0}.rx .sc{overflow-x:auto}@media(max-width:600px){.rx .sc table{min-width:520px}}.rx .m{font-size:13px;color:#5b6675;margin:6px 0}.rx .w{color:#a32a1c}.rx input[type=text].sh{border:1px solid #c5cfdd;border-radius:8px;width:56px;height:36px;padding:4px 6px;text-align:right}.rx select{height:38px;width:auto}.rx a.lk{display:inline-block;margin-top:4px}.rx small{font-weight:400;color:#5b6675;display:block}.rx button.x{height:34px;padding:0 10px}</style></head>
+</style><style data-tm-realty>.rx{margin-bottom:14px}.rx table{width:100%;border-collapse:collapse;font-size:14px}.rx th,.rx td{padding:7px 6px;border-bottom:1px solid #dfe5ee;text-align:left;vertical-align:top}.rx .r{text-align:right;white-space:nowrap}.rx tr.on td{background:#eef5fc;font-weight:600}.grid>section,.rx{min-width:0}.rx .sc{overflow-x:auto}@media(max-width:600px){.rx .sc table{min-width:520px}}.rx .m{font-size:13px;color:#5b6675;margin:6px 0}.rx .w{color:#a32a1c}.rx input[type=text].ap{width:150px!important}.rx input[type=text].sh{border:1px solid #c5cfdd;border-radius:8px;width:56px;height:36px;padding:4px 6px;text-align:right}.rx select{height:38px;width:auto}.rx a.lk{display:inline-block;margin-top:4px}.rx small{font-weight:400;color:#5b6675;display:block}.rx button.x{height:34px;padding:0 10px}</style></head>
 <body><div class="wrap">
 <header class="hd"><div><div class="eyebrow">모의계산 · 증여세</div><h1>증여세 자동계산</h1></div><div class="lead">증여받는 사람 기준으로 증여세를 어림합니다. 관계별 증여재산공제, 10년 합산, 혼인·출산 공제, 세대생략 할증, 신고세액공제를 반영합니다.</div></header>
 <div class="card rx" id="rx"><h2>부동산 조회에서 가져오기</h2><div id="rxb"><p class="m">주소로 공시가격과 유사매매사례가액을 조회한 뒤 「증여세 계산」을 누르면, 평가액별 증여세를 비교하는 화면이 새 탭에서 열립니다.</p><a class="lk" href="https://easytaxmate.github.io/contract_bookkeeping/realty/" target="_blank" rel="noopener noreferrer">부동산 공부 조회 열기</a></div></div>
 <div class="grid">
-<section><div class="card"><h2>입력</h2><div class="f"><label for="amt">이번 증여재산가액</label><div class="u"><input type="text" inputmode="numeric" class="num" id="amt" value="" autocomplete="off"><span>원</span></div></div><div class="f"><label for="rel">증여자와의 관계 (받는 사람 기준)</label><select id="rel"><option value="pa">직계존속 → 성년 자녀·손자녀</option><option value="pm">직계존속 → 미성년 자녀·손자녀</option><option value="sp">배우자</option><option value="ch">직계비속 → 부모·조부모</option><option value="re">기타친족 (4촌 이내 혈족·3촌 이내 인척)</option><option value="ot">그 밖의 사람</option></select></div><div class="f"><label for="prior">10년 내 같은 사람에게 받은 증여재산</label><div class="u"><input type="text" inputmode="numeric" class="num" id="prior" value="" autocomplete="off"><span>원</span></div><div class="hint">직계존속은 그 배우자 포함 · 합산 대상</div></div><div class="f"><label for="priorDed">그때 공제받은 증여재산공제액</label><div class="u"><input type="text" inputmode="numeric" class="num" id="priorDed" value="" autocomplete="off"><span>원</span></div><div class="hint">같은 관계 그룹 공제 잔여 계산용</div></div><div class="f"><label for="priorTax">그때 납부한 증여세</label><div class="u"><input type="text" inputmode="numeric" class="num" id="priorTax" value="" autocomplete="off"><span>원</span></div><div class="hint">기납부세액공제 — 선택</div></div><div id="parBox" class="sub"><div class="f"><label for="mar">혼인·출산 증여재산공제 적용액</label><div class="u"><input type="text" inputmode="numeric" class="num" id="mar" value="" autocomplete="off"><span>원</span></div><div class="hint">혼인신고일 전후 2년·출생일 2년 이내, 평생 1억원 한도</div></div><label class="chk"><input type="checkbox" id="skip"><span>조부모 등 → 손자녀 (세대생략 할증 30%, 미성년·20억 초과 40%)</span></label></div><div class="btns"><button type="button" class="btn" id="reset">초기화</button></div></div></section>
+<section><div class="card"><h2>입력</h2><div class="f"><label for="amt">이번 증여재산가액</label><div class="u"><input type="text" inputmode="numeric" class="num" id="amt" value="" autocomplete="off"><span>원</span></div></div><div class="f"><label for="debt">받는 사람이 떠안는 채무 (부담부증여)</label><div class="u"><input type="text" inputmode="numeric" class="num" id="debt" value="" autocomplete="off"><span>원</span></div><div class="hint">담보대출·임대보증금 중 실제로 인수하는 금액</div></div><div class="f"><label for="rel">증여자와의 관계 (받는 사람 기준)</label><select id="rel"><option value="pa">직계존속 → 성년 자녀·손자녀</option><option value="pm">직계존속 → 미성년 자녀·손자녀</option><option value="sp">배우자</option><option value="ch">직계비속 → 부모·조부모</option><option value="re">기타친족 (4촌 이내 혈족·3촌 이내 인척)</option><option value="ot">그 밖의 사람</option></select></div><div class="f"><label for="prior">10년 내 같은 사람에게 받은 증여재산</label><div class="u"><input type="text" inputmode="numeric" class="num" id="prior" value="" autocomplete="off"><span>원</span></div><div class="hint">직계존속은 그 배우자 포함 · 합산 대상</div></div><div class="f"><label for="priorDed">그때 공제받은 증여재산공제액</label><div class="u"><input type="text" inputmode="numeric" class="num" id="priorDed" value="" autocomplete="off"><span>원</span></div><div class="hint">같은 관계 그룹 공제 잔여 계산용</div></div><div class="f"><label for="priorTax">그때의 증여세 산출세액</label><div class="u"><input type="text" inputmode="numeric" class="num" id="priorTax" value="" autocomplete="off"><span>원</span></div><div class="hint">신고세액공제를 빼기 전 금액. 공제 한도를 자동 계산합니다.</div></div><div id="parBox" class="sub"><div class="f"><label for="mar">혼인·출산 증여재산공제 적용액</label><div class="u"><input type="text" inputmode="numeric" class="num" id="mar" value="" autocomplete="off"><span>원</span></div><div class="hint">혼인신고일 전후 2년·출생일 2년 이내, 평생 1억원 한도</div></div><label class="chk"><input type="checkbox" id="skip"><span>조부모 등 → 손자녀 (세대생략 할증 30%, 미성년·20억 초과 40%)</span></label></div><div class="f"><label for="late">신고 상태</label><select id="late"><option value="ok">기한 안에 신고하고 납부</option><option value="pay">기한 안에 신고, 납부만 늦음</option><option value="late">기한 뒤에 스스로 신고</option><option value="none">신고하지 않음</option></select></div><div id="lateBox" class="sub hide"><div class="f"><label for="gd">증여일</label><div class="u"><input type="date" id="gd"></div></div><div class="f" id="fdBox"><label for="fd">실제 신고일</label><div class="u"><input type="date" id="fd"></div></div><div class="f"><label for="pd">납부일 (고지됐으면 고지일)</label><div class="u"><input type="date" id="pd"></div></div></div><div class="btns"><button type="button" class="btn" id="reset">초기화</button></div></div></section>
 <section>
 <div class="total"><div class="k" id="totK"></div><div class="v" id="totV">0원</div></div>
 <div class="chips" id="chips"></div>
 <div class="warn hide" id="warn"></div>
 <div class="card" style="margin-top:14px"><h2>계산 내역</h2><table class="bd"><tbody id="rows"></tbody></table></div>
 <div class="card"><h2>참고</h2><ul class="notes" id="notes"></ul>
-<div class="basis">근거: 상속세 및 증여세법 제47조, 제53조, 제53조의2, 제55조, 제56조(제26조 세율), 제57조, 제58조, 제69조 제2항<br>모의계산 결과는 입력값만으로 계산한 참고용 금액이며, 실제 신고·결정세액과 다를 수 있습니다.</div></div>
+<div class="basis">근거: 상속세 및 증여세법 제47조, 제53조, 제53조의2, 제55조, 제56조(제26조 세율), 제57조, 제58조, 제69조 제2항, 국세기본법 제47조의2·제47조의3·제47조의4·제48조<br>모의계산 결과는 입력값만으로 계산한 참고용 금액이며, 실제 신고·결정세액과 다를 수 있습니다.</div></div>
 </section></div></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -88,11 +88,22 @@ function render(r){
 
 const LIM={sp:6e8,pa:5e7,pm:2e7,ch:5e7,re:1e7,ot:0};
 const RL={sp:'배우자 6억원',pa:'직계존속 → 성년 5천만원',pm:'직계존속 → 미성년 2천만원',ch:'직계비속 5천만원',re:'기타친족 1천만원',ot:'공제 없음'};
-function sync(){$('parBox').classList.toggle('hide',!/^p/.test(V('rel')));}
+function sync(){$('parBox').classList.toggle('hide',!/^p/.test(V('rel')));$('lateBox').classList.toggle('hide',V('late')==='ok');$('fdBox').classList.toggle('hide',V('late')!=='late');}
+const DAY=864e5,dIso=t=>new Date(t).toISOString().slice(0,10);
+function addMon(s,n,end){const [y,m,d]=s.split('-').map(Number),t=y*12+m-1+n,Y=Math.floor(t/12),M=t%12,e=new Date(Date.UTC(Y,M+1,0)).getUTCDate();return dIso(Date.UTC(Y,M,end?e:Math.min(d,e)));}
+/* 가산세: 국세기본법 제47조의2, 제47조의4, 제48조 제2항, 시행령 제27조의4 */
+function penalty(base){const mode=V('late'),gd=V('gd'),pd=V('pd'),fd=V('fd'),w=[];if(mode==='ok')return{a:0,b:0,w};
+  if(!gd)return{a:mode==='pay'?0:Math.floor(base*20/100),b:0,an:'20%',w:['증여일과 납부일을 넣으면 납부지연가산세까지 계산합니다.']};
+  const due=addMon(gd,3,true);let cut=0;
+  if(mode==='late'&&fd){if(fd<=due)w.push('실제 신고일이 신고기한('+due.replace(/-/g,'.')+') 안입니다. 신고 상태를 다시 골라 주세요.');else cut=fd<=addMon(due,1,true)?50:fd<=addMon(due,3,true)?30:fd<=addMon(due,6,true)?20:0;}
+  const a=mode==='pay'||(mode==='late'&&fd&&fd<=due)?0:Math.floor(Math.floor(base*20/100)*(100-cut)/100);
+  const days=pd&&pd>due?Math.max(0,Math.round((Date.parse(pd)-Date.parse(due))/DAY)-1):0;
+  if(!pd)w.push('납부일을 넣으면 납부지연가산세를 계산합니다.');
+  return{a,b:Math.floor(base*days*22/100000),due,days,an:'20%'+(cut?' 중 '+cut+'% 감면':''),w};}
 function calc(){
   const amt=N('amt'),rel=V('rel'),prior=N('prior'),par=/^p/.test(rel),rows=[],notes=[];
-  const taxable=amt+prior;
-  rows.push(['이번 증여재산가액',amt],['10년 내 합산 증여재산',prior,'m'],['증여세 과세가액',taxable,'st']);
+  const debt=Math.min(N('debt'),amt),taxable=amt-debt+prior,warn=[];
+  rows.push(['이번 증여재산가액',amt],...(debt?[['인수한 채무',-debt,'m','부담부증여 (제47조 제1항)']]:[]),['10년 내 합산 증여재산',prior,'m'],['증여세 과세가액',taxable,'st']);
   const ded=Math.max(0,Math.min(LIM[rel]-N('priorDed'),taxable));
   rows.push(['증여재산공제',-ded,'m',RL[rel]+(N('priorDed')?' − 기공제 '+W(N('priorDed')):'')]);
   const mar=par?Math.min(N('mar'),1e8,taxable-ded):0;
@@ -102,35 +113,43 @@ function calc(){
   if(base<5e5)base=0;
   const tax=prog(base,BR_IG);
   const sr=par&&C('skip')?(rel==='pm'&&amt>20e8?40:30):0,sur=Math.floor(tax*sr/100);
-  const pc=Math.min(N('priorTax'),tax+sur),rep=Math.floor((tax+sur-pc)*3/100),pay=tax+sur-pc-rep;
+  const pBase=Math.max(0,prior-N('priorDed')),lim=base>0?Math.floor(tax*Math.min(1,pBase/base)):0,pc=Math.min(N('priorTax'),lim),filed=V('late')==='ok'||V('late')==='pay',rep=filed?Math.floor((tax+sur-pc)*3/100):0,net=tax+sur-pc-rep,pen=penalty(net),pay=net+pen.a+pen.b;warn.push(...pen.w);
   rows.push(['산출세액',tax,'','10%~50% 5단계']);
   if(sr)rows.push(['세대생략 할증',sur,'','산출세액의 '+sr+'%']);
-  rows.push(['기납부세액공제',-pc,'m'],['신고세액공제',-rep,'m','(산출세액 + 할증 − 공제) × 3%'],['납부할 세액',pay,'fin']);
-  notes.push('신고기한(증여일이 속하는 달의 말일부터 3개월) 내 신고를 전제로 신고세액공제 3%를 반영했습니다.',
+  rows.push(['기납부세액공제',-pc,'m',N('priorTax')?'한도 '+W(lim):''],['신고세액공제',-rep,'m',filed?'(산출세액 + 할증 − 공제) × 3%':'기한 안에 신고하지 않아 없음']);
+  if(!filed)rows.push(['무신고가산세',pen.a,'m',pen.an]);
+  if(V('late')!=='ok')rows.push(['납부지연가산세',pen.b,'m',pen.days?pen.days+'일 × 1일 10만분의 22':'']);
+  rows.push(['납부할 세액',pay,'fin']);
+  if(pen.due)notes.push('신고·납부기한은 '+pen.due.replace(/-/g,'.')+'로 계산했습니다. 말일이 토·일·공휴일이면 다음 날까지입니다. 고지서의 납부기한을 넘기면 3%와 월 0.67%가 더 붙습니다.');
+  if(debt){notes.push('채무로 넘긴 부분은 주는 사람이 판 것으로 보아 양도소득세가 따로 나옵니다. 양도소득세 모의계산(50번)에서 확인해 주세요.');if(/^(pa|pm|sp|ch)$/.test(rel))warn.push('배우자·직계존비속 사이의 채무 인수는 인정되지 않는 것으로 추정합니다. 대출 명의 변경, 임대차계약서, 이자 지급 내역 등으로 증명해야 합니다(제47조 제3항).');if(N('debt')>amt)warn.push('채무가 증여재산보다 큽니다. 증여재산가액까지만 뺐습니다.');}
+  notes.push('신고기한은 증여일이 속하는 달의 말일부터 3개월입니다. 그 안에 신고하면 3%를 공제합니다.',
     '합산은 같은 사람(직계존속은 그 배우자 포함)에게 10년 내 받은 1천만원 이상 증여분이 대상입니다(제47조 제2항).',
-    '기납부세액공제는 실제로는 한도 계산이 있습니다(제58조). 부담부증여·감정평가수수료는 반영하지 않았습니다.');
+    '기납부세액공제는 한도까지 반영했습니다(제58조 제2항). 감정평가수수료 공제와 부정행위 가산세(40%)는 반영하지 않았습니다.');
   if(par&&C('skip'))notes.push('증여자의 자녀가 사망해 그 자녀의 자녀가 증여받은 경우에는 할증하지 않습니다(제57조 제1항 단서).');
-  return {total:pay,totalLabel:'납부할 증여세',rows,notes,
+  return {total:pay,totalLabel:'납부할 증여세',rows,notes,warn,
     chips:[['과세가액',W(taxable)],['공제 합계',W(ded+mar)],['과세표준',W(base)]]};
 }
 function run(){try{render(calc());}catch(err){console.error(err);}}
 
 /* 부동산 공부 조회에서 보낸 평가액 (같은 주소의 브라우저 저장소에 있을 때만) */
-let RX=null,rxSel=0,rxN=1,rxD=1;
+let RX=null,rxSel=0,rxN=1,rxD=1,rxA=['',''];
+const rxNum=s=>parseInt(String(s).replace(/[^0-9]/g,''),10)||0;
+function rxApr(){const v=rxA.map(rxNum).filter(x=>x>0),old=RX.items.findIndex(x=>x.kind==='apr');if(old>=0)RX.items.splice(old,1);if(!v.length)return -1;RX.items.unshift({k:'감정가액'+(v.length>1?' 평균':''),v:Math.floor(v.reduce((a,b)=>a+b,0)/v.length),how:'평가기간 안의 감정이면 다른 집 거래보다 먼저 적용',kind:'apr'});return 0;}
+function rxAw(){const a=RX.items.find(x=>x.kind==='apr');if(!a)return'';const b=RX.items.find(x=>x.kind==='base'),u=RX.items.find(x=>x.kind==='in'),w=[],m=Math.min(b?b.v:Infinity,u?u.v*.9:Infinity);if(rxA.map(rxNum).filter(x=>x>0).length<2&&(!b||b.v>1e9))w.push('기준시가가 10억원을 넘으면 감정기관 두 곳 이상의 감정이 필요합니다(제60조 제5항, 시행령 제49조 제6항).');if(m<Infinity&&a.v<m)w.push('감정가액이 기준금액 '+W(m)+'보다 낮아 세무서장이 다른 감정기관에 다시 감정을 맡길 수 있습니다(시행령 제49조 제1항 제2호).');return w.map(x=>'<p class="m w">'+esc(x)+'</p>').join('');}
 const rxOk=()=>rxN>0&&rxD>0&&rxN<=rxD;
 const rxV=v=>rxOk()?Math.floor(v*rxN/rxD):v;
 function rxTax(v){const e=$('amt'),k=e.value;e.value=String(v);try{return calc().total;}finally{e.value=k;}}
 function rxLoad(){try{const o=JSON.parse(localStorage.getItem('tm.realty.gift'));RX=o&&Date.now()-o.at<432e5&&Array.isArray(o.items)&&o.items.length?o:null;}catch(e){RX=null;}
-  if(!RX)return;rxSel=Math.max(0,RX.items.findIndex(x=>x.kind==='in'));if(!RX.items.some(x=>x.kind==='in'))rxSel=Math.max(0,RX.items.findIndex(x=>x.kind==='base'));rxPut();}
+  if(!RX)return;rxA=['',''];if(!$('gd').value)$('gd').value=RX.base;rxSel=Math.max(0,RX.items.findIndex(x=>x.kind==='in'));if(!RX.items.some(x=>x.kind==='in'))rxSel=Math.max(0,RX.items.findIndex(x=>x.kind==='base'));rxPut();}
 function rxPut(){$('amt').value=rxV(RX.items[rxSel].v).toLocaleString('ko-KR');rxDraw();}
 function rxDraw(){if(!RX)return;const T=RX.items.map(x=>rxTax(rxV(x.v))),b=T[rxSel];
-  $('rxb').innerHTML='<p><b>'+esc(RX.title)+'</b></p><p class="m">평가기준일 '+esc(RX.base.replace(/-/g,'.'))+' · 증여 지분 <input type="text" inputmode="numeric" class="sh" id="rxN" aria-label="지분 분자" value="'+rxN+'"> / <input type="text" inputmode="numeric" class="sh" id="rxD" aria-label="지분 분모" value="'+rxD+'"></p>'
+  $('rxb').innerHTML='<p><b>'+esc(RX.title)+'</b></p><p class="m">평가기준일 '+esc(RX.base.replace(/-/g,'.'))+' · 증여 지분 <input type="text" inputmode="numeric" class="sh" id="rxN" aria-label="지분 분자" value="'+rxN+'"> / <input type="text" inputmode="numeric" class="sh" id="rxD" aria-label="지분 분모" value="'+rxD+'"></p><p class="m">감정가액(집 전체) <input type="text" inputmode="numeric" class="sh ap" id="rxA0" aria-label="감정가액 1" placeholder="감정기관 1" value="'+rxA[0]+'"> <input type="text" inputmode="numeric" class="sh ap" id="rxA1" aria-label="감정가액 2" placeholder="감정기관 2" value="'+rxA[1]+'"></p>'
   +'<div class="sc"><table><thead><tr><th>평가방법</th><th class="r">평가액(지분 반영)</th><th class="r">증여세</th><th class="r">고른 가액과 차이</th><th></th></tr></thead><tbody>'
   +RX.items.map((x,i)=>'<tr class="'+(i===rxSel?'on':'')+'"><td>'+esc(x.k)+'<small>'+esc(x.how)+'</small></td><td class="r">'+W(rxV(x.v))+'</td><td class="r">'+W(T[i])+'</td><td class="r">'+(i===rxSel?'-':(T[i]>b?'+':'')+W(T[i]-b))+'</td><td class="r">'+(i===rxSel?'적용 중':'<button type="button" class="btn x" data-i="'+i+'">적용</button>')+'</td></tr>').join('')+'</tbody></table></div>'
-  +(rxOk()?'':'<p class="m w">지분은 분자가 분모보다 크지 않게 넣어 주세요. 지금은 전체 지분으로 계산했습니다.</p>')+(RX.notes||[]).map(n=>'<p class="m w">'+esc(n)+'</p>').join('')
-  +'<p class="m">증여세는 아래에 넣은 관계·공제로 계산합니다. 관계를 먼저 골라 주세요. 감정가액과 가산세는 들어 있지 않습니다.</p>';
+  +(rxOk()?'':'<p class="m w">지분은 분자가 분모보다 크지 않게 넣어 주세요. 지금은 전체 지분으로 계산했습니다.</p>')+rxAw()+(RX.notes||[]).map(n=>'<p class="m w">'+esc(n)+'</p>').join('')
+  +'<p class="m">증여세는 아래에 넣은 관계·공제로 계산합니다. 관계를 먼저 골라 주세요. </p><p class="m">기한 안에 신고하고 납부했다면, 평가심의위원회를 거친 평가액 차이에는 과소신고·납부지연가산세가 붙지 않습니다. 평가기간 안의 유사매매사례를 놓친 경우에는 과소신고가산세만 빠지고 납부지연가산세는 붙습니다(국세기본법 제47조의3 제4항 제1호 다목, 제47조의4 제3항 제6호).</p>';
   $('rxb').querySelectorAll('button[data-i]').forEach(e=>e.onclick=()=>{rxSel=+e.dataset.i;rxPut();run();});
-  const sh=()=>{rxN=parseInt($('rxN').value,10)||0;rxD=parseInt($('rxD').value,10)||0;setTimeout(()=>{const f=document.activeElement&&document.activeElement.id;rxPut();run();if(f==='rxN'||f==='rxD'){$(f).focus();$(f).select();}},0);};$('rxN').onchange=sh;$('rxD').onchange=sh;}
+  const sh=()=>{rxN=parseInt($('rxN').value,10)||0;rxD=parseInt($('rxD').value,10)||0;setTimeout(()=>{const f=document.activeElement&&document.activeElement.id;rxPut();run();if(/^rx[NDA]/.test(f||'')){$(f).focus();$(f).select();}},0);};$('rxN').onchange=sh;$('rxD').onchange=sh;[0,1].forEach(i=>$('rxA'+i).onchange=e=>{const had=RX.items[rxSel];rxA[i]=rxNum(e.target.value)?rxNum(e.target.value).toLocaleString('ko-KR'):'';const k=rxApr();rxSel=k===0?0:Math.max(0,RX.items.indexOf(had));sh();});}
 const run0=run;run=function(){run0();if(RX&&!(window.event&&window.event.target&&window.event.target.classList&&window.event.target.classList.contains('sh')))rxDraw();};
 addEventListener('storage',e=>{if(e.key==='tm.realty.gift'){rxLoad();run();}});rxLoad();
 document.addEventListener('input',e=>{fmtInput(e);if(typeof sync==='function')sync();run();});

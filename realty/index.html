@@ -94,7 +94,10 @@ async function relay1(p) {
   return j;
 }
 /* 브이월드는 해외 서버 접속을 막으므로 이 PC에서 바로 부릅니다(JSONP). */
-function jsonp(path, p) {
+async function jsonp(path, p) { // 브이월드가 순간적으로 끊기면 두 번까지 다시 부릅니다.
+  for (let i = 0; ; i++) { try { return await jsonp1(path, p); } catch (e) { if (i > 1) throw e; await new Promise(r => setTimeout(r, 800 * (i + 1))); } }
+}
+function jsonp1(path, p) {
   return new Promise((ok, no) => {
     const cb = 'cb' + Math.random().toString(36).slice(2), s = document.createElement('script');
     const end = (f, v) => { clearTimeout(t); window[cb] = () => {}; s.remove(); f(v); };
