@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>종합부동산세 간이세액계산 모의계산</title><style>
+:root{--bg:#f4f7fb;--surface:#fff;--panel:#f7f9fc;--tint:#e9f1fe;--ink:#1b2433;--ink-2:#4a5568;--ink-3:#8a94a6;--line:#e6eaf0;--rule-2:#eef1f5;--line-strong:#d5dce6;--navy:#0f1f3d;--navy-2:#16305c;--sky:#38a8e8;--teal:#0e7fb8;--warn:#b26a00;--warn-soft:#fff4e0;--warn-line:#efd3a0;--red:#d23a3a;
+--sans:"Pretendard","Malgun Gothic","맑은 고딕",sans-serif;--serif:"Nanum Myeongjo","Batang","바탕",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 var(--sans)}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 28px 48px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-bottom:2.5px solid var(--navy);padding-bottom:14px;margin-bottom:20px}
+.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:700;color:var(--teal)}
+h1{font-family:var(--serif);font-size:28px;font-weight:800;color:var(--navy);margin:4px 0 0;letter-spacing:-.01em}
+.lead{font-size:12.5px;color:var(--ink-2);max-width:520px;text-align:right}
+.grid{display:grid;grid-template-columns:minmax(330px,410px) 1fr;gap:20px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card+.card{margin-top:14px}
+.card h2{font-size:13px;font-weight:700;color:var(--navy);margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid var(--rule-2)}
+.f{margin-bottom:12px}
+.f>label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.f input[type=text],.f input[type=date],.f select{width:100%;height:38px;border:1px solid var(--line-strong);border-radius:8px;padding:0 12px;font:inherit;color:var(--ink);background:#fff}
+.f input:focus,.f select:focus{outline:none;border-color:var(--navy-2);box-shadow:0 0 0 3px rgba(22,48,92,.12)}
+.f .u{position:relative}.f .u input{padding-right:34px}.f .u span{position:absolute;right:12px;top:9px;color:var(--ink-3);font-size:13px}
+input.num{text-align:right;font-variant-numeric:tabular-nums}
+.hint{font-size:11.5px;color:var(--ink-3);margin-top:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6px 0 12px;cursor:pointer}
+.chk input{margin-top:3px;accent-color:var(--navy)}
+.sub{border-left:3px solid var(--tint);padding-left:12px;margin:4px 0 12px}
+.btns{display:flex;justify-content:flex-end}
+.btn{border:1px solid var(--line-strong);background:#fff;color:var(--ink-2);border-radius:8px;height:34px;padding:0 14px;font:inherit;font-size:12.5px;cursor:pointer}
+.btn:hover{border-color:var(--navy);color:var(--navy)}
+.total{background:var(--navy);color:#fff;border-radius:12px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.total .k{font-size:13px;opacity:.85}.total .k b{display:block;font-size:15px;opacity:1;margin-top:2px}
+.total .v{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.chip .k{font-size:11.5px;color:var(--ink-3)}.chip .v{font-size:16px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+table.bd{width:100%;border-collapse:collapse}
+table.bd td{padding:9px 6px;border-bottom:1px solid var(--rule-2);vertical-align:top}
+table.bd td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+table.bd td.n{font-size:11.5px;color:var(--ink-3);width:40%}
+table.bd tr.m td.k{padding-left:18px;color:var(--ink-2)}
+table.bd tr.m td.v{color:var(--ink-2);font-weight:500}
+table.bd tr.st td{background:var(--tint);color:var(--navy);font-weight:700}
+table.bd tr.fin td{border-top:2px solid var(--navy);font-weight:800;color:var(--navy);font-size:15px}
+.notes{margin:0;padding-left:18px;font-size:12px;color:var(--ink-2)}
+.notes li{margin:3px 0}
+.warn{background:var(--warn-soft);border:1px solid var(--warn-line);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:12.5px;margin-top:12px}
+.basis{font-size:11.5px;color:var(--ink-3);margin-top:10px}
+.hide{display:none}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.lead{text-align:left}.hd{flex-direction:column;align-items:flex-start}}
+@media print{body{background:#fff}.btns{display:none}.grid{grid-template-columns:1fr 1.4fr}}
+</style><style data-tm-realty>.rx{margin-bottom:14px}.rx table{width:100%;border-collapse:collapse;font-size:14px}.rx th,.rx td{padding:7px 6px;border-bottom:1px solid #dfe5ee;text-align:left;vertical-align:top}.rx .r{text-align:right;white-space:nowrap}.rx tr.on td{background:#eef5fc;font-weight:600}.grid>section,.rx{min-width:0}.rx .sc{overflow-x:auto}@media(max-width:600px){.rx .sc table{min-width:520px}}.rx .m{font-size:13px;color:#5b6675;margin:6px 0}.rx .w{color:#a32a1c}.rx input[type=text].sh{border:1px solid #c5cfdd;border-radius:8px;width:56px;height:36px;padding:4px 6px;text-align:right}.rx select{height:38px;width:auto}.rx a.lk{display:inline-block;margin-top:4px}.rx small{font-weight:400;color:#5b6675;display:block}.rx button.x{height:34px;padding:0 10px}</style></head>
+<body><div class="wrap">
+<header class="hd"><div><div class="eyebrow">모의계산 · 종합부동산세(주택분)</div><h1>종합부동산세 간이세액계산</h1></div><div class="lead">개인이 보유한 주택의 공시가격 합계로 주택분 종합부동산세와 농어촌특별세를 어림합니다. 재산세 공제와 1세대1주택자 세액공제를 반영합니다.</div></header>
+<div class="card rx" id="rx"><h2>부동산 조회에서 가져오기</h2><div id="rxb"><p class="m">보유 주택을 하나씩 조회해 「종부세에 이 주택 담기」를 누르면, 공시가격을 합산하는 화면이 새 탭에서 열립니다.</p><a class="lk" href="https://easytaxmate.github.io/contract_bookkeeping/realty/" target="_blank" rel="noopener noreferrer">부동산 공부 조회 열기</a></div></div>
+<div class="grid">
+<section><div class="card"><h2>입력</h2><div class="f"><label for="total">주택 공시가격 합계</label><div class="u"><input type="text" inputmode="numeric" class="num" id="total" value="" autocomplete="off"><span>원</span></div><div class="hint">과세기준일(6월 1일) 현재, 합산배제 주택 제외</div></div><label class="chk"><input type="checkbox" id="one"><span>1세대 1주택자 (기본공제 12억원)</span></label><div id="multiBox"><div class="f"><label for="cnt">보유 주택 수</label><select id="cnt"><option value="2">2주택 이하</option><option value="3">3주택 이상</option></select></div></div><div id="oneBox" class="sub"><div class="row2"><div class="f"><label for="age">만 나이</label><div class="u"><input type="text" inputmode="numeric" class="num" id="age" value="0" autocomplete="off"><span>세</span></div></div><div class="f"><label for="hold">보유기간</label><div class="u"><input type="text" inputmode="numeric" class="num" id="hold" value="0" autocomplete="off"><span>년</span></div></div></div><div class="hint" style="margin:-6px 0 8px">고령자 20~40% + 장기보유 20~50%, 합계 최대 80%</div></div><div class="f"><label for="prop">주택분 재산세 고지세액 (선택)</label><div class="u"><input type="text" inputmode="numeric" class="num" id="prop" value="" autocomplete="off"><span>원</span></div><div class="hint">비우면 표준세율로 추정 — 세부담상한·도시지역분 제외</div></div><div class="btns"><button type="button" class="btn" id="reset">초기화</button></div></div></section>
+<section>
+<div class="total"><div class="k" id="totK"></div><div class="v" id="totV">0원</div></div>
+<div class="chips" id="chips"></div>
+<div class="warn hide" id="warn"></div>
+<div class="card" style="margin-top:14px"><h2>계산 내역</h2><table class="bd"><tbody id="rows"></tbody></table></div>
+<div class="card"><h2>참고</h2><ul class="notes" id="notes"></ul>
+<div class="basis">근거: 종합부동산세법 제8조, 제9조, 시행령 제2조의4(공정시장가액비율 60%), 제4조의3, 지방세법 제111조 제1항 제3호, 시행령 제109조, 농어촌특별세법 제5조 제1항 제8호<br>모의계산 결과는 입력값만으로 계산한 참고용 금액이며, 실제 신고·결정세액과 다를 수 있습니다.</div></div>
+</section></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const N=id=>{const e=$(id);if(!e)return 0;const v=String(e.value||'').replace(/[^0-9]/g,'');return v?parseInt(v,10):0;};
+const C=id=>!!($(id)&&$(id).checked);
+const V=id=>$(id)?$(id).value:'';
+const W=n=>(n<0?'-':'')+Math.abs(Math.round(n)).toLocaleString('ko-KR')+'원';
+const P=r=>(r/100).toFixed(r%100?1:0)+'%';
+const INF=Infinity;
+function prog(base,br){let t=0,prev=0;for(const [u,r] of br){if(base<=prev)break;t+=(Math.min(base,u)-prev)*r;prev=u;}return Math.floor(t/10000);}
+function marg(base,br){let prev=0;for(const [u,r] of br){if(base<=u||u===INF)return r;prev=u;}return 0;}
+const BR_INC=[[14e6,600],[50e6,1500],[88e6,2400],[150e6,3500],[300e6,3800],[500e6,4000],[1e9,4200],[INF,4500]];
+const BR_IG=[[1e8,1000],[5e8,2000],[10e8,3000],[30e8,4000],[INF,5000]];
+function fmtInput(e){const t=e.target;if(!t.classList||!t.classList.contains('num'))return;const d=String(t.value).replace(/[^0-9]/g,'');t.value=d?parseInt(d,10).toLocaleString('ko-KR'):'';}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function render(r){
+  $('totK').innerHTML=esc(r.totalLabel||'예상 납부세액 합계')+(r.totalSub?'<b>'+esc(r.totalSub)+'</b>':'');
+  $('totV').textContent=W(r.total||0);
+  $('chips').innerHTML=(r.chips||[]).map(c=>'<div class="chip"><div class="k">'+esc(c[0])+'</div><div class="v">'+esc(c[1])+'</div></div>').join('');
+  $('rows').innerHTML=(r.rows||[]).map(x=>'<tr class="'+(x[2]||'')+'"><td class="k">'+esc(x[0])+'</td><td class="v">'+(x[1]==null?'':typeof x[1]==='number'?W(x[1]):esc(x[1]))+'</td><td class="n">'+esc(x[3]||'')+'</td></tr>').join('');
+  $('warn').innerHTML=(r.warn||[]).map(esc).join('<br>');$('warn').classList.toggle('hide',!(r.warn||[]).length);
+  $('notes').innerHTML=(r.notes||[]).map(x=>'<li>'+esc(x)+'</li>').join('');
+}
+
+const BR1=[[3e8,50],[6e8,70],[12e8,100],[25e8,130],[50e8,150],[94e8,200],[INF,270]];
+const BR3=[[3e8,50],[6e8,70],[12e8,100],[25e8,200],[50e8,300],[94e8,400],[INF,500]];
+const BRP=[[6e7,10],[1.5e8,15],[3e8,25],[INF,40]];
+function sync(){$('oneBox').classList.toggle('hide',!C('one'));$('multiBox').classList.toggle('hide',C('one'));}
+function calc(){
+  const total=N('total'),one=C('one'),three=!one&&V('cnt')==='3',rows=[],notes=[];
+  const bd=one?12e8:9e8,base=Math.max(0,Math.floor((total-bd)*6/10));
+  rows.push(['공시가격 합계',total],['기본공제',-Math.min(bd,total),'m',one?'1세대1주택자 12억원':'9억원'],['× 공정시장가액비율','60%','m'],['과세표준',base,'st']);
+  const br=three?BR3:BR1,gross=prog(base,br);
+  rows.push(['종부세 산출세액',gross,'',three?'3주택 이상 0.5~5.0%':'2주택 이하 0.5~2.7%']);
+  const ratio=one?(total<=3e8?43:total<=6e8?44:45):60;
+  const pBase=Math.floor(total*ratio/100),pStd=prog(pBase,BRP),A=N('prop')||pStd;
+  const numer=Math.floor(Math.floor(base*ratio/100)*40/10000);
+  const cr=pStd>0?Math.min(A,Math.floor(A*numer/pStd)):0;
+  rows.push(['공제할 재산세액',-cr,'m',(N('prop')?'고지세액 ':'추정 재산세 ')+W(A)+' × 종부세 과세표준분 비율']);
+  const c1=gross-cr;let od=0;
+  if(one){
+    const age=N('age'),hold=N('hold');
+    const ar=age>=70?40:age>=65?30:age>=60?20:0,hr=hold>=15?50:hold>=10?40:hold>=5?20:0,r=Math.min(80,ar+hr);
+    od=Math.floor(c1*r/100);
+    rows.push(['1세대1주택자 세액공제',-od,'m','고령자 '+ar+'% + 장기보유 '+hr+'%'+(ar+hr>80?' → 80% 한도':'')]);
+  }
+  const tax=Math.max(0,c1-od),nong=Math.floor(tax*20/100),tot=tax+nong;
+  rows.push(['종합부동산세',tax,'st'],['농어촌특별세',nong,'m','종부세의 20%'],['합계',tot,'fin']);
+  notes.push('세부담상한(직전 연도 총세액의 150%)은 반영하지 않았습니다(제10조).',
+    '재산세는 '+(one?'1세대1주택 특례 공정시장가액비율('+ratio+'%)':'공정시장가액비율 60%')+'와 표준세율로 추정했습니다. 여러 채를 보유하면 주택별로 계산하므로 실제 고지액과 다를 수 있어, 고지서 금액 입력을 권합니다.',
+    '법인 보유 주택, 토지분(종합합산·별도합산) 종부세는 이 계산기 대상이 아닙니다.');
+  return {total:tot,totalLabel:'종합부동산세 + 농어촌특별세',rows,notes,
+    chips:[['과세표준',W(base)],['재산세 공제',W(cr)],['적용 최고세율',base?P(marg(base,br)):'-']]};
+}
+function run(){try{render(calc());}catch(err){console.error(err);}}
+
+/* 부동산 공부 조회에서 담은 주택 (같은 주소의 브라우저 저장소에 있을 때만) */
+let RX=[],rxY=0;
+const rxV=x=>Math.floor((x.years[rxY]||0)*rxS(x));
+function rxS(x){const n=x.n==null?1:x.n,d=x.d==null?1:x.d;return n>0&&d>0&&n<=d?n/d:1;}
+function rxSave(){try{RX.length?localStorage.setItem('tm.realty.hold',JSON.stringify({at:Date.now(),list:RX})):localStorage.removeItem('tm.realty.hold');}catch(e){}}
+function rxLoad(){try{const o=JSON.parse(localStorage.getItem('tm.realty.hold'));RX=o&&Date.now()-o.at<432e5&&Array.isArray(o.list)?o.list:[];}catch(e){RX=[];}
+  if(RX.length){const Y=rxYs();if(!Y.includes(rxY))rxY=Y[0];rxPut();}}
+const rxYs=()=>[...new Set(RX.flatMap(x=>Object.keys(x.years).map(Number)))].sort((a,b)=>b-a);
+function rxPut(){$('total').value=RX.length?RX.reduce((s,x)=>s+rxV(x),0).toLocaleString('ko-KR'):'';$('cnt').value=RX.length>=3?'3':'2';rxDraw();}
+function rxDraw(){if(!RX.length){$('rxb').innerHTML='<p class="m">담은 주택이 없습니다.</p>';return;}
+  const miss=RX.filter(x=>!x.years[rxY]),w=[];
+  if(miss.length)w.push(rxY+'년 공시가격이 없는 주택 '+miss.length+'채는 합계에서 빠졌습니다.');
+  if(C('one')&&RX.length>1)w.push('주택을 '+RX.length+'채 담았습니다. 1세대 1주택자 특례(일시적 2주택·상속주택·지방 저가주택 등)에 해당하는지 확인해 주세요.');
+  if(RX.some(x=>x.multi))w.push('한 지번에 개별주택가격이 여러 건인 주택은 합계로 담았습니다. 주택 수를 확인해 주세요.');
+  if(RX.some(x=>x.n>x.d||x.n===0||x.d===0))w.push('지분은 분자가 분모보다 크지 않게 넣어 주세요. 잘못 넣은 주택은 전체 지분으로 계산했습니다.');
+  if(RX.some(x=>rxS(x)<1))w.push('공동 소유 주택도 소유자마다 1주택으로 셉니다(시행령 제4조의3 제3항 제1호).');
+  $('rxb').innerHTML='<p class="m">과세 연도 <select id="rxY" aria-label="과세 연도">'+rxYs().map(y=>'<option'+(y===rxY?' selected':'')+'>'+y+'</option>').join('')+'</select> 과세기준일 6월 1일</p>'
+  +'<div class="sc"><table><thead><tr><th>주택</th><th class="r">공시가격</th><th class="r">지분</th><th class="r">반영액</th><th></th></tr></thead><tbody>'
+  +RX.map((x,i)=>'<tr><td>'+esc(x.title)+'</td><td class="r">'+(x.years[rxY]?W(x.years[rxY]):'없음')+'</td><td class="r"><input type="text" inputmode="numeric" class="sh" data-p="n" data-i="'+i+'" aria-label="지분 분자" value="'+(x.n==null?1:x.n)+'"> / <input type="text" inputmode="numeric" class="sh" data-p="d" data-i="'+i+'" aria-label="지분 분모" value="'+(x.d==null?1:x.d)+'"></td><td class="r">'+W(rxV(x))+'</td><td class="r"><button type="button" class="btn x" data-x="'+i+'">빼기</button></td></tr>').join('')+'</tbody></table></div>'
+  +w.map(n=>'<p class="m w">'+esc(n)+'</p>').join('')+'<p class="m">한 사람이 가진 주택만 담아 주세요. 종부세는 사람별로 계산합니다. 세율과 공제는 현행 기준이며, 지난 연도는 당시 기준과 다를 수 있습니다.</p>';
+  $('rxY').onchange=e=>{rxY=+e.target.value;rxPut();run();};
+  $('rxb').querySelectorAll('input.sh').forEach(e=>e.onchange=()=>{const x=RX[e.dataset.i];x.n=x.n==null?1:x.n;x.d=x.d==null?1:x.d;x[e.dataset.p]=parseInt(e.value,10)||0;rxSave();setTimeout(()=>{const f=document.activeElement&&document.activeElement.dataset,q=f&&f.p?'input[data-i="'+f.i+'"][data-p="'+f.p+'"]':'';rxPut();run();if(q&&$('rxb').querySelector(q)){const t=$('rxb').querySelector(q);t.focus();t.select();}},0);});
+  $('rxb').querySelectorAll('button[data-x]').forEach(e=>e.onclick=()=>{RX.splice(+e.dataset.x,1);rxSave();rxPut();run();});}
+const run0=run;run=function(){run0();if(RX.length&&!(window.event&&window.event.target&&window.event.target.classList&&window.event.target.classList.contains('sh')))rxDraw();};
+addEventListener('storage',e=>{if(e.key==='tm.realty.hold'){rxLoad();run();}});rxLoad();
+document.addEventListener('input',e=>{fmtInput(e);if(typeof sync==='function')sync();run();});
+document.addEventListener('change',()=>{if(typeof sync==='function')sync();run();});
+$('reset').addEventListener('click',()=>{document.querySelectorAll('input,select').forEach(e=>{if(e.type==='checkbox')e.checked=e.defaultChecked;else if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=e.defaultValue;});if(typeof sync==='function')sync();rxLoad();run();});
+if(typeof sync==='function')sync();run();
+</script>
+<style data-tm-theme>
+@font-face{font-family:"Pretendard";src:url("tm://app/src/assets/fonts/PretendardVariable.woff2") format("woff2-variations");font-weight:45 920;font-display:block}
+:root:root:root:root{color-scheme:light;--bg:#f4f7fb;--surface:#ffffff;--panel:#f7f9fc;--tint:#e9f1fe;--ink:#1b2433;--ink-2:#4a5568;--ink-3:#8a94a6;--line:#e6eaf0;--rule-2:#eef1f5;--line-strong:#d5dce6;--navy:#0f1f3d;--navy-2:#16305c;--sky:#38a8e8;--teal:#0e7fb8;--warn:#b26a00;--warn-soft:#fff4e0;--warn-line:#efd3a0;--red:#d23a3a;--sans:"Pretendard","Malgun Gothic","맑은 고딕",sans-serif}
+body{font-family:"Pretendard","Malgun Gothic","맑은 고딕",sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-0.01em}
+button,input,select,textarea{font-family:inherit}
+</style><link rel="stylesheet" data-tm-skin href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style data-tm-skin>/* TM 업무프로그램 공통 디자인 층(남색·하늘색) */body{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font-family:inherit}::selection{background:#cfe6fa}input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea{border-radius:8px}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #3d9be0;outline-offset:1px}.btn,button.btn,a.btn{border-radius:9px}.card,.panel,.box,.drop,.dz,.dropzone,.upload,.kpi{border-radius:12px}*{scrollbar-color:#b9cde3 transparent}</style>
+</body></html>

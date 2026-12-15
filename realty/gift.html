@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>증여세 자동계산 모의계산</title><style>
+:root{--bg:#f4f7fb;--surface:#fff;--panel:#f7f9fc;--tint:#e9f1fe;--ink:#1b2433;--ink-2:#4a5568;--ink-3:#8a94a6;--line:#e6eaf0;--rule-2:#eef1f5;--line-strong:#d5dce6;--navy:#0f1f3d;--navy-2:#16305c;--sky:#38a8e8;--teal:#0e7fb8;--warn:#b26a00;--warn-soft:#fff4e0;--warn-line:#efd3a0;--red:#d23a3a;
+--sans:"Pretendard","Malgun Gothic","맑은 고딕",sans-serif;--serif:"Nanum Myeongjo","Batang","바탕",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 var(--sans)}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 28px 48px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-bottom:2.5px solid var(--navy);padding-bottom:14px;margin-bottom:20px}
+.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:700;color:var(--teal)}
+h1{font-family:var(--serif);font-size:28px;font-weight:800;color:var(--navy);margin:4px 0 0;letter-spacing:-.01em}
+.lead{font-size:12.5px;color:var(--ink-2);max-width:520px;text-align:right}
+.grid{display:grid;grid-template-columns:minmax(330px,410px) 1fr;gap:20px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card+.card{margin-top:14px}
+.card h2{font-size:13px;font-weight:700;color:var(--navy);margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid var(--rule-2)}
+.f{margin-bottom:12px}
+.f>label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.f input[type=text],.f input[type=date],.f select{width:100%;height:38px;border:1px solid var(--line-strong);border-radius:8px;padding:0 12px;font:inherit;color:var(--ink);background:#fff}
+.f input:focus,.f select:focus{outline:none;border-color:var(--navy-2);box-shadow:0 0 0 3px rgba(22,48,92,.12)}
+.f .u{position:relative}.f .u input{padding-right:34px}.f .u span{position:absolute;right:12px;top:9px;color:var(--ink-3);font-size:13px}
+input.num{text-align:right;font-variant-numeric:tabular-nums}
+.hint{font-size:11.5px;color:var(--ink-3);margin-top:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6px 0 12px;cursor:pointer}
+.chk input{margin-top:3px;accent-color:var(--navy)}
+.sub{border-left:3px solid var(--tint);padding-left:12px;margin:4px 0 12px}
+.btns{display:flex;justify-content:flex-end}
+.btn{border:1px solid var(--line-strong);background:#fff;color:var(--ink-2);border-radius:8px;height:34px;padding:0 14px;font:inherit;font-size:12.5px;cursor:pointer}
+.btn:hover{border-color:var(--navy);color:var(--navy)}
+.total{background:var(--navy);color:#fff;border-radius:12px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.total .k{font-size:13px;opacity:.85}.total .k b{display:block;font-size:15px;opacity:1;margin-top:2px}
+.total .v{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.chip .k{font-size:11.5px;color:var(--ink-3)}.chip .v{font-size:16px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+table.bd{width:100%;border-collapse:collapse}
+table.bd td{padding:9px 6px;border-bottom:1px solid var(--rule-2);vertical-align:top}
+table.bd td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+table.bd td.n{font-size:11.5px;color:var(--ink-3);width:40%}
+table.bd tr.m td.k{padding-left:18px;color:var(--ink-2)}
+table.bd tr.m td.v{color:var(--ink-2);font-weight:500}
+table.bd tr.st td{background:var(--tint);color:var(--navy);font-weight:700}
+table.bd tr.fin td{border-top:2px solid var(--navy);font-weight:800;color:var(--navy);font-size:15px}
+.notes{margin:0;padding-left:18px;font-size:12px;color:var(--ink-2)}
+.notes li{margin:3px 0}
+.warn{background:var(--warn-soft);border:1px solid var(--warn-line);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:12.5px;margin-top:12px}
+.basis{font-size:11.5px;color:var(--ink-3);margin-top:10px}
+.hide{display:none}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.lead{text-align:left}.hd{flex-direction:column;align-items:flex-start}}
+@media print{body{background:#fff}.btns{display:none}.grid{grid-template-columns:1fr 1.4fr}}
+</style><style data-tm-realty>.rx{margin-bottom:14px}.rx table{width:100%;border-collapse:collapse;font-size:14px}.rx th,.rx td{padding:7px 6px;border-bottom:1px solid #dfe5ee;text-align:left;vertical-align:top}.rx .r{text-align:right;white-space:nowrap}.rx tr.on td{background:#eef5fc;font-weight:600}.grid>section,.rx{min-width:0}.rx .sc{overflow-x:auto}@media(max-width:600px){.rx .sc table{min-width:520px}}.rx .m{font-size:13px;color:#5b6675;margin:6px 0}.rx .w{color:#a32a1c}.rx input[type=text].sh{border:1px solid #c5cfdd;border-radius:8px;width:56px;height:36px;padding:4px 6px;text-align:right}.rx select{height:38px;width:auto}.rx a.lk{display:inline-block;margin-top:4px}.rx small{font-weight:400;color:#5b6675;display:block}.rx button.x{height:34px;padding:0 10px}</style></head>
+<body><div class="wrap">
+<header class="hd"><div><div class="eyebrow">모의계산 · 증여세</div><h1>증여세 자동계산</h1></div><div class="lead">증여받는 사람 기준으로 증여세를 어림합니다. 관계별 증여재산공제, 10년 합산, 혼인·출산 공제, 세대생략 할증, 신고세액공제를 반영합니다.</div></header>
+<div class="card rx" id="rx"><h2>부동산 조회에서 가져오기</h2><div id="rxb"><p class="m">주소로 공시가격과 유사매매사례가액을 조회한 뒤 「증여세 계산」을 누르면, 평가액별 증여세를 비교하는 화면이 새 탭에서 열립니다.</p><a class="lk" href="https://easytaxmate.github.io/contract_bookkeeping/realty/" target="_blank" rel="noopener noreferrer">부동산 공부 조회 열기</a></div></div>
+<div class="grid">
+<section><div class="card"><h2>입력</h2><div class="f"><label for="amt">이번 증여재산가액</label><div class="u"><input type="text" inputmode="numeric" class="num" id="amt" value="" autocomplete="off"><span>원</span></div></div><div class="f"><label for="rel">증여자와의 관계 (받는 사람 기준)</label><select id="rel"><option value="pa">직계존속 → 성년 자녀·손자녀</option><option value="pm">직계존속 → 미성년 자녀·손자녀</option><option value="sp">배우자</option><option value="ch">직계비속 → 부모·조부모</option><option value="re">기타친족 (4촌 이내 혈족·3촌 이내 인척)</option><option value="ot">그 밖의 사람</option></select></div><div class="f"><label for="prior">10년 내 같은 사람에게 받은 증여재산</label><div class="u"><input type="text" inputmode="numeric" class="num" id="prior" value="" autocomplete="off"><span>원</span></div><div class="hint">직계존속은 그 배우자 포함 · 합산 대상</div></div><div class="f"><label for="priorDed">그때 공제받은 증여재산공제액</label><div class="u"><input type="text" inputmode="numeric" class="num" id="priorDed" value="" autocomplete="off"><span>원</span></div><div class="hint">같은 관계 그룹 공제 잔여 계산용</div></div><div class="f"><label for="priorTax">그때 납부한 증여세</label><div class="u"><input type="text" inputmode="numeric" class="num" id="priorTax" value="" autocomplete="off"><span>원</span></div><div class="hint">기납부세액공제 — 선택</div></div><div id="parBox" class="sub"><div class="f"><label for="mar">혼인·출산 증여재산공제 적용액</label><div class="u"><input type="text" inputmode="numeric" class="num" id="mar" value="" autocomplete="off"><span>원</span></div><div class="hint">혼인신고일 전후 2년·출생일 2년 이내, 평생 1억원 한도</div></div><label class="chk"><input type="checkbox" id="skip"><span>조부모 등 → 손자녀 (세대생략 할증 30%, 미성년·20억 초과 40%)</span></label></div><div class="btns"><button type="button" class="btn" id="reset">초기화</button></div></div></section>
+<section>
+<div class="total"><div class="k" id="totK"></div><div class="v" id="totV">0원</div></div>
+<div class="chips" id="chips"></div>
+<div class="warn hide" id="warn"></div>
+<div class="card" style="margin-top:14px"><h2>계산 내역</h2><table class="bd"><tbody id="rows"></tbody></table></div>
+<div class="card"><h2>참고</h2><ul class="notes" id="notes"></ul>
+<div class="basis">근거: 상속세 및 증여세법 제47조, 제53조, 제53조의2, 제55조, 제56조(제26조 세율), 제57조, 제58조, 제69조 제2항<br>모의계산 결과는 입력값만으로 계산한 참고용 금액이며, 실제 신고·결정세액과 다를 수 있습니다.</div></div>
+</section></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const N=id=>{const e=$(id);if(!e)return 0;const v=String(e.value||'').replace(/[^0-9]/g,'');return v?parseInt(v,10):0;};
+const C=id=>!!($(id)&&$(id).checked);
+const V=id=>$(id)?$(id).value:'';
+const W=n=>(n<0?'-':'')+Math.abs(Math.round(n)).toLocaleString('ko-KR')+'원';
+const P=r=>(r/100).toFixed(r%100?1:0)+'%';
+const INF=Infinity;
+function prog(base,br){let t=0,prev=0;for(const [u,r] of br){if(base<=prev)break;t+=(Math.min(base,u)-prev)*r;prev=u;}return Math.floor(t/10000);}
+function marg(base,br){let prev=0;for(const [u,r] of br){if(base<=u||u===INF)return r;prev=u;}return 0;}
+const BR_INC=[[14e6,600],[50e6,1500],[88e6,2400],[150e6,3500],[300e6,3800],[500e6,4000],[1e9,4200],[INF,4500]];
+const BR_IG=[[1e8,1000],[5e8,2000],[10e8,3000],[30e8,4000],[INF,5000]];
+function fmtInput(e){const t=e.target;if(!t.classList||!t.classList.contains('num'))return;const d=String(t.value).replace(/[^0-9]/g,'');t.value=d?parseInt(d,10).toLocaleString('ko-KR'):'';}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function render(r){
+  $('totK').innerHTML=esc(r.totalLabel||'예상 납부세액 합계')+(r.totalSub?'<b>'+esc(r.totalSub)+'</b>':'');
+  $('totV').textContent=W(r.total||0);
+  $('chips').innerHTML=(r.chips||[]).map(c=>'<div class="chip"><div class="k">'+esc(c[0])+'</div><div class="v">'+esc(c[1])+'</div></div>').join('');
+  $('rows').innerHTML=(r.rows||[]).map(x=>'<tr class="'+(x[2]||'')+'"><td class="k">'+esc(x[0])+'</td><td class="v">'+(x[1]==null?'':typeof x[1]==='number'?W(x[1]):esc(x[1]))+'</td><td class="n">'+esc(x[3]||'')+'</td></tr>').join('');
+  $('warn').innerHTML=(r.warn||[]).map(esc).join('<br>');$('warn').classList.toggle('hide',!(r.warn||[]).length);
+  $('notes').innerHTML=(r.notes||[]).map(x=>'<li>'+esc(x)+'</li>').join('');
+}
+
+const LIM={sp:6e8,pa:5e7,pm:2e7,ch:5e7,re:1e7,ot:0};
+const RL={sp:'배우자 6억원',pa:'직계존속 → 성년 5천만원',pm:'직계존속 → 미성년 2천만원',ch:'직계비속 5천만원',re:'기타친족 1천만원',ot:'공제 없음'};
+function sync(){$('parBox').classList.toggle('hide',!/^p/.test(V('rel')));}
+function calc(){
+  const amt=N('amt'),rel=V('rel'),prior=N('prior'),par=/^p/.test(rel),rows=[],notes=[];
+  const taxable=amt+prior;
+  rows.push(['이번 증여재산가액',amt],['10년 내 합산 증여재산',prior,'m'],['증여세 과세가액',taxable,'st']);
+  const ded=Math.max(0,Math.min(LIM[rel]-N('priorDed'),taxable));
+  rows.push(['증여재산공제',-ded,'m',RL[rel]+(N('priorDed')?' − 기공제 '+W(N('priorDed')):'')]);
+  const mar=par?Math.min(N('mar'),1e8,taxable-ded):0;
+  if(par)rows.push(['혼인·출산 증여재산공제',-mar,'m','최대 1억원']);
+  let base=Math.max(0,taxable-ded-mar);
+  rows.push(['과세표준',base,'st',base<5e5&&base>0?'50만원 미만 — 과세하지 않음':'']);
+  if(base<5e5)base=0;
+  const tax=prog(base,BR_IG);
+  const sr=par&&C('skip')?(rel==='pm'&&amt>20e8?40:30):0,sur=Math.floor(tax*sr/100);
+  const pc=Math.min(N('priorTax'),tax+sur),rep=Math.floor((tax+sur-pc)*3/100),pay=tax+sur-pc-rep;
+  rows.push(['산출세액',tax,'','10%~50% 5단계']);
+  if(sr)rows.push(['세대생략 할증',sur,'','산출세액의 '+sr+'%']);
+  rows.push(['기납부세액공제',-pc,'m'],['신고세액공제',-rep,'m','(산출세액 + 할증 − 공제) × 3%'],['납부할 세액',pay,'fin']);
+  notes.push('신고기한(증여일이 속하는 달의 말일부터 3개월) 내 신고를 전제로 신고세액공제 3%를 반영했습니다.',
+    '합산은 같은 사람(직계존속은 그 배우자 포함)에게 10년 내 받은 1천만원 이상 증여분이 대상입니다(제47조 제2항).',
+    '기납부세액공제는 실제로는 한도 계산이 있습니다(제58조). 부담부증여·감정평가수수료는 반영하지 않았습니다.');
+  if(par&&C('skip'))notes.push('증여자의 자녀가 사망해 그 자녀의 자녀가 증여받은 경우에는 할증하지 않습니다(제57조 제1항 단서).');
+  return {total:pay,totalLabel:'납부할 증여세',rows,notes,
+    chips:[['과세가액',W(taxable)],['공제 합계',W(ded+mar)],['과세표준',W(base)]]};
+}
+function run(){try{render(calc());}catch(err){console.error(err);}}
+
+/* 부동산 공부 조회에서 보낸 평가액 (같은 주소의 브라우저 저장소에 있을 때만) */
+let RX=null,rxSel=0,rxN=1,rxD=1;
+const rxOk=()=>rxN>0&&rxD>0&&rxN<=rxD;
+const rxV=v=>rxOk()?Math.floor(v*rxN/rxD):v;
+function rxTax(v){const e=$('amt'),k=e.value;e.value=String(v);try{return calc().total;}finally{e.value=k;}}
+function rxLoad(){try{const o=JSON.parse(localStorage.getItem('tm.realty.gift'));RX=o&&Date.now()-o.at<432e5&&Array.isArray(o.items)&&o.items.length?o:null;}catch(e){RX=null;}
+  if(!RX)return;rxSel=Math.max(0,RX.items.findIndex(x=>x.kind==='in'));if(!RX.items.some(x=>x.kind==='in'))rxSel=Math.max(0,RX.items.findIndex(x=>x.kind==='base'));rxPut();}
+function rxPut(){$('amt').value=rxV(RX.items[rxSel].v).toLocaleString('ko-KR');rxDraw();}
+function rxDraw(){if(!RX)return;const T=RX.items.map(x=>rxTax(rxV(x.v))),b=T[rxSel];
+  $('rxb').innerHTML='<p><b>'+esc(RX.title)+'</b></p><p class="m">평가기준일 '+esc(RX.base.replace(/-/g,'.'))+' · 증여 지분 <input type="text" inputmode="numeric" class="sh" id="rxN" aria-label="지분 분자" value="'+rxN+'"> / <input type="text" inputmode="numeric" class="sh" id="rxD" aria-label="지분 분모" value="'+rxD+'"></p>'
+  +'<div class="sc"><table><thead><tr><th>평가방법</th><th class="r">평가액(지분 반영)</th><th class="r">증여세</th><th class="r">고른 가액과 차이</th><th></th></tr></thead><tbody>'
+  +RX.items.map((x,i)=>'<tr class="'+(i===rxSel?'on':'')+'"><td>'+esc(x.k)+'<small>'+esc(x.how)+'</small></td><td class="r">'+W(rxV(x.v))+'</td><td class="r">'+W(T[i])+'</td><td class="r">'+(i===rxSel?'-':(T[i]>b?'+':'')+W(T[i]-b))+'</td><td class="r">'+(i===rxSel?'적용 중':'<button type="button" class="btn x" data-i="'+i+'">적용</button>')+'</td></tr>').join('')+'</tbody></table></div>'
+  +(rxOk()?'':'<p class="m w">지분은 분자가 분모보다 크지 않게 넣어 주세요. 지금은 전체 지분으로 계산했습니다.</p>')+(RX.notes||[]).map(n=>'<p class="m w">'+esc(n)+'</p>').join('')
+  +'<p class="m">증여세는 아래에 넣은 관계·공제로 계산합니다. 관계를 먼저 골라 주세요. 감정가액과 가산세는 들어 있지 않습니다.</p>';
+  $('rxb').querySelectorAll('button[data-i]').forEach(e=>e.onclick=()=>{rxSel=+e.dataset.i;rxPut();run();});
+  const sh=()=>{rxN=parseInt($('rxN').value,10)||0;rxD=parseInt($('rxD').value,10)||0;setTimeout(()=>{const f=document.activeElement&&document.activeElement.id;rxPut();run();if(f==='rxN'||f==='rxD'){$(f).focus();$(f).select();}},0);};$('rxN').onchange=sh;$('rxD').onchange=sh;}
+const run0=run;run=function(){run0();if(RX&&!(window.event&&window.event.target&&window.event.target.classList&&window.event.target.classList.contains('sh')))rxDraw();};
+addEventListener('storage',e=>{if(e.key==='tm.realty.gift'){rxLoad();run();}});rxLoad();
+document.addEventListener('input',e=>{fmtInput(e);if(typeof sync==='function')sync();run();});
+document.addEventListener('change',()=>{if(typeof sync==='function')sync();run();});
+$('reset').addEventListener('click',()=>{document.querySelectorAll('input,select').forEach(e=>{if(e.type==='checkbox')e.checked=e.defaultChecked;else if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=e.defaultValue;});if(typeof sync==='function')sync();rxLoad();run();});
+if(typeof sync==='function')sync();run();
+</script>
+<style data-tm-theme>
+@font-face{font-family:"Pretendard";src:url("tm://app/src/assets/fonts/PretendardVariable.woff2") format("woff2-variations");font-weight:45 920;font-display:block}
+:root:root:root:root{color-scheme:light;--bg:#f4f7fb;--surface:#ffffff;--panel:#f7f9fc;--tint:#e9f1fe;--ink:#1b2433;--ink-2:#4a5568;--ink-3:#8a94a6;--line:#e6eaf0;--rule-2:#eef1f5;--line-strong:#d5dce6;--navy:#0f1f3d;--navy-2:#16305c;--sky:#38a8e8;--teal:#0e7fb8;--warn:#b26a00;--warn-soft:#fff4e0;--warn-line:#efd3a0;--red:#d23a3a;--sans:"Pretendard","Malgun Gothic","맑은 고딕",sans-serif}
+body{font-family:"Pretendard","Malgun Gothic","맑은 고딕",sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-0.01em}
+button,input,select,textarea{font-family:inherit}
+</style><link rel="stylesheet" data-tm-skin href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style data-tm-skin>/* TM 업무프로그램 공통 디자인 층(남색·하늘색) */body{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font-family:inherit}::selection{background:#cfe6fa}input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea{border-radius:8px}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #3d9be0;outline-offset:1px}.btn,button.btn,a.btn{border-radius:9px}.card,.panel,.box,.drop,.dz,.dropzone,.upload,.kpi{border-radius:12px}*{scrollbar-color:#b9cde3 transparent}</style>
+</body></html>

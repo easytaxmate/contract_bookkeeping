@@ -56,6 +56,11 @@ th{background:var(--pale);font-weight:600}.kv th{width:17%}.kv td{width:33%}.n{t
  <div class="acts"><button class="p" id="sgo">요건에 맞는 거래 찾기</button></div>
  <p class="small" id="smsg" role="status">공동주택은 동·호까지 넣어 조회해야 공동주택가격을 비교할 수 있습니다.</p>
 </form>
+<div class="box ui" id="tax" hidden>
+ <b>세금 간이계산으로 보내기</b>
+ <div class="acts"><button type="button" class="p" id="togift">증여세 계산</button><button type="button" id="tohold">종부세에 이 주택 담기</button></div>
+ <p class="small" id="tmsg" role="status">증여세는 위 검토표를 먼저 만들면 시가와 평가기간 밖 거래까지 함께 비교합니다. 종부세는 주택을 하나씩 조회해 담으면 합산합니다.</p>
+</div>
 <div id="out"></div>
 <p class="vw ui">이 화면은 국토교통부 브이월드(V-World) 오픈API와 공공데이터포털 자료를 이용해 만들었습니다.</p>
 </main>
@@ -158,7 +163,7 @@ const say = (s, bad) => { $('msg').textContent = s; $('msg').className = 'small'
 const busy = b => { $('go').disabled = $('daum').disabled = b; };
 const nowYm = () => new Date().toLocaleDateString('sv-SE', {timeZone: 'Asia/Seoul'}).slice(0, 7);
 $('tm').value = $('tm').max = nowYm();
-function reset() { cur = null; $('out').innerHTML = ''; $('cand').innerHTML = ''; $('bar').hidden = $('sim').hidden = true; $('post').hidden = true; }
+function reset() { cur = null; $('out').innerHTML = ''; $('cand').innerHTML = ''; $('bar').hidden = $('sim').hidden = $('tax').hidden = true; $('post').hidden = true; }
 async function ready() { if (!KEY) KEY = (await relay({a: 'cfg'})).vworld; }
 async function start(q) {
   const id = ++run; reset(); busy(true); say('주소를 찾고 있습니다.');
@@ -402,6 +407,64 @@ function drawSim() {
   $('d5').querySelectorAll('select[data-o]').forEach(e => e.onchange = () => { S.mine[e.dataset.o].o.pick = e.value; drawSim(); });
   mark();
 }
+/* ── 증여세·종부세 간이계산으로 보내기 (같은 주소 안의 브라우저 저장소로만 넘깁니다) ── */
+const houseAt = (d, y) => { const m = latest(d.r.house.rows, 'dongCode').filter(x => Number(x.stdrYear) === y && (Number(x.stdrMt) || 1) < 6 && Number(x.housePc) > 0); return {v: m.reduce((s, x) => s + Number(x.housePc), 0), n: m.length}; };
+const aptAt = (d, y) => { const u = d.ho && d.r.apt ? unitsOf(d.r.apt.rows, y, y + '-06-01') : []; return u.length === 1 ? u[0].price : 0; };
+const nameOf = d => d.jibun + (d.ho ? ' ' + (d.dong ? d.dong + '동 ' : '') + d.ho + '호' : '');
+/* 평가기준일에 고시돼 있던 공시가격 (상증세법 §61①) */
+function officialAt(d, base) {
+  const py = priceYear(base), a = aptAt(d, py.y), h = houseAt(d, py.y);
+  if (a) return {name: '공동주택가격', v: a, y: py.y, unsure: py.unsure};
+  if (d.ho) return null;
+  if (h.v) return {name: '개별주택가격' + (h.n > 1 ? ` ${h.n}건 합계` : ''), v: h.v, y: py.y, unsure: py.unsure};
+  const area = d.r.lad.rows.length === 1 ? Number(d.r.lad.rows[0].lndpclAr) : 0, dg = v => String(v || '').replace(/\D/g, '').slice(0, 8);
+  if (d.r.title.rows.length || d.r.title.err || !area) return null;
+  const p = latest(d.r.price.rows).find(x => dg(x.pblntfDe).length === 8 && dg(x.pblntfDe) <= base.replace(/-/g, '') && Number(x.pblntfPclnd) > 0);
+  return p ? {name: '개별공시지가 × ' + num(area) + '㎡', v: Math.floor(p.pblntfPclnd * area), y: Number(p.stdrYear)} : null;
+}
+function giftPack(d) {
+  const S = SIM && SIM.d === d && SIM.tax === '증여세' ? SIM : null, base = S ? S.base : iso(new Date()), o = officialAt(d, base), items = [], notes = [], dot = s => s.replace(/-/g, '.');
+  if (S && S.subj) {
+    const J = judge(S.subj, S.units, S.mine, S.p, S.base), dt = L => L.map(x => x.t.dt).join(', ');
+    if (J.self.length) items.push({k: '이 집 거래 (평가기간)', v: J.self.slice().sort((a, b) => a.gap - b.gap)[0].amt, how: dt(J.self) + ' 계약. 시가', kind: 'in'});
+    else if (J.value) items.push({k: '유사매매사례가액 (평가기간)', v: J.value, how: dt(J.pick) + ' 계약. 시가', kind: 'in'});
+    else if (J.cont.length) notes.push('평가기간에 호수를 확인해야 하는 거래가 있어 유사매매사례가액을 넘기지 못했습니다. 검토표에서 호수를 고른 뒤 다시 보내 주세요.');
+    [['pre', '평가기간 전'], ['late', '신고일 뒤'], ['post', '평가기간 뒤']].forEach(([z, n]) => {
+      const Q = J.Z[z], s = Q.self.slice().sort((a, b) => a.gap - b.gap)[0];
+      if (s) items.push({k: `이 집 거래 (${n})`, v: s.amt, how: s.t.dt + ' 계약. 평가심의위원회 심의를 거치면 시가가 될 수 있음', kind: 'risk'});
+      else if (Q.value) items.push({k: `유사매매 (${n})`, v: Q.value, how: dt(Q.pick) + ' 계약. ' + (z === 'late' ? '심의로 적용된 사례는 확인되지 않음' : '평가심의위원회 심의를 거치면 시가가 될 수 있음'), kind: 'risk'});
+    });
+    if (S.errs.length) notes.push('실거래가 일부를 불러오지 못해 빠진 거래가 있을 수 있습니다.');
+  } else notes.push('유사매매사례가액 검토표(증여세)를 만들지 않아 공시가격만 가져왔습니다. 부동산 공부 조회에서 검토표를 먼저 만들어 주세요.');
+  if (o) items.push({k: o.name, v: o.v, how: o.y + '년 공시' + (items.some(x => x.kind === 'in') ? '. 평가기간에 시가가 있어 쓸 수 없음' : '. 시가가 없을 때의 평가액'), kind: 'base'});
+  if (o && o.unsure) notes.push('평가기준일이 공시일 무렵입니다. 그날 새 공시가격이 고시됐는지 확인해 주세요.');
+  return {at: Date.now(), title: nameOf(d), base, items, notes};
+}
+function holdPack(d) {
+  const years = {}, Y = Number(iso(new Date()).slice(0, 4)); let n = 0;
+  for (let y = Y; y > Y - 6; y--) { const a = aptAt(d, y), h = d.ho ? {v: 0, n: 0} : houseAt(d, y); if (a || h.v) years[y] = a || h.v; n = Math.max(n, h.n); }
+  return Object.keys(years).length ? {id: d.pnu + '|' + (d.dong || '') + '|' + (d.ho || ''), title: nameOf(d), years, multi: n > 1 ? n : 0} : null;
+}
+const tmsg = (t, bad) => { $('tmsg').textContent = t; $('tmsg').className = 'small' + (bad ? ' err' : ''); };
+function sendTo(key, val, url, name) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { tmsg('이 브라우저가 저장을 막고 있어 보내지 못했습니다.', true); return false; }
+  if (!window.open(url, name)) { tmsg('새 탭이 막혔습니다. 팝업을 허용한 뒤 다시 눌러 주세요.', true); return false; }
+  return true;
+}
+$('togift').onclick = () => {
+  if (cur.demo) return tmsg('예시 화면에서는 쓸 수 없습니다.', true);
+  const p = giftPack(cur);
+  if (!p.items.length) return tmsg(p.notes[0] && SIM && SIM.d === cur ? p.notes[0] : '넘길 평가액이 없습니다. 공동주택은 동·호를 넣어 조회해 주세요. 일반 건물은 건물 기준시가가 따로 필요합니다.', true);
+  if (sendTo('tm.realty.gift', p, 'gift.html', 'tm-gift')) tmsg('증여세 계산에 평가액 ' + p.items.length + '개를 보냈습니다.');
+};
+$('tohold').onclick = () => {
+  if (cur.demo) return tmsg('예시 화면에서는 쓸 수 없습니다.', true);
+  const p = holdPack(cur); let L = [];
+  if (!p) return tmsg('주택 공시가격이 없습니다. 공동주택은 동·호를 넣어 조회해 주세요. 토지와 상가는 이 계산기 대상이 아닙니다.', true);
+  try { const o = JSON.parse(localStorage.getItem('tm.realty.hold')); if (o && Date.now() - o.at < 432e5 && Array.isArray(o.list)) L = o.list; } catch (e) {}
+  const old = L.find(x => x.id === p.id); L = old ? L.map(x => x.id === p.id ? {...x, ...p} : x) : [...L, p];
+  if (sendTo('tm.realty.hold', {at: Date.now(), list: L}, 'hold.html', 'tm-hold')) tmsg(old ? '이미 담은 주택이라 공시가격만 새로 고쳤습니다.' : '담았습니다. 지금까지 주택 ' + L.length + '채입니다. 다른 주택을 조회해 더 담을 수 있습니다.');
+};
 $('sim').onsubmit = e => { e.preventDefault(); simulate(); };
 
 /* ── 표시 ── */
@@ -466,7 +529,7 @@ function show(d) {
   cur = d; const ds = docs(d), at = d.at.toLocaleString('ko-KR', {timeZone: 'Asia/Seoul', dateStyle: 'medium', timeStyle: 'short'});
   $('out').innerHTML = ''; $('pick').innerHTML = '';
   ds.forEach(([t, h, src], i) => addDoc(i, t + ' 조회서', t, h, src, at));
-  $('sim').hidden = false; $('smsg').textContent = '공동주택은 동·호까지 넣어 조회해야 공동주택가격을 비교할 수 있습니다.'; $('smsg').className = 'small';
+  $('sim').hidden = $('tax').hidden = false; $('tmsg').className = 'small'; $('smsg').textContent = '공동주택은 동·호까지 넣어 조회해야 공동주택가격을 비교할 수 있습니다.'; $('smsg').className = 'small';
   $('pick').onchange = mark; mark(); $('bar').hidden = false;
 }
 function mark() { const on = []; $('pick').querySelectorAll('input').forEach(c => { const s = $('d' + c.dataset.i); s.classList.toggle('off', !c.checked); s.classList.remove('last'); if (c.checked) on.push(s); }); if (on.length) on[on.length-1].classList.add('last'); $('pdf').disabled = !on.length || (on.some(s => s.id === 'd4') && !cur.trade && !cur.tradeErr); }
