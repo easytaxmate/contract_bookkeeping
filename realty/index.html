@@ -10,11 +10,11 @@ body{margin:0;background:#f4f6f9;color:var(--ink);font:15px/1.55 "Noto Sans KR",
 header{background:var(--navy);color:#fff;padding:16px}header div,main{max-width:960px;margin:auto}
 h1{font-size:21px;margin:0}header p{margin:2px 0 0;font-size:13.5px;opacity:.85}main{padding:14px 14px 60px}
 .box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
-label{font-size:13px;color:var(--mut)}input[type=text],input[type=month],select{background:#fff;color:inherit;height:46px;width:100%;font:inherit;font-size:16px;padding:9px 11px;border:1px solid #aebacb;border-radius:6px}
+label{font-size:13px;color:var(--mut)}input[type=text],input[type=month],input[type=date],select{background:#fff;color:inherit;height:46px;width:100%;font:inherit;font-size:16px;padding:9px 11px;border:1px solid #aebacb;border-radius:6px}
 button,.btn{font:inherit;font-weight:600;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;padding:9px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 button.p{background:var(--navy);color:#fff}button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid #86bce4;outline-offset:1px}
-.q{display:grid;grid-template-columns:1fr 100px 100px;gap:10px}.q2{grid-template-columns:1fr 1fr;max-width:420px;margin-top:10px}.hit td{background:#fff6d8}.void td{color:#7a8497;text-decoration:line-through}.vw{font-size:13px;color:var(--mut);margin:0 0 14px}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.q{display:grid;grid-template-columns:1fr 100px 100px;gap:10px}.q2{grid-template-columns:1fr 1fr;max-width:420px;margin-top:10px}.q3{grid-template-columns:130px 1fr 1fr;margin-top:8px}td select{height:40px;padding:4px;font-size:14px;max-width:190px}.best{border:2px solid var(--navy);border-radius:8px;padding:12px 14px;margin:8px 0}.best p{margin:4px 0}.hit td{background:#fff6d8}.void td{color:#7a8497;text-decoration:line-through}.vw{font-size:13px;color:var(--mut);margin:0 0 14px}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .small{font-size:13px;color:var(--mut);margin:8px 0 0}.err{color:var(--bad)}
 #cand button{display:block;width:100%;text-align:left;margin-top:6px;border-color:var(--line);font-weight:400}
 #post{border:1px solid var(--line);margin-top:10px}
@@ -25,7 +25,7 @@ button.p{background:var(--navy);color:#fff}button:disabled{opacity:.5;cursor:def
 .sc{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 th{background:var(--pale);font-weight:600}.kv th{width:17%}.kv td{width:33%}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sc td:first-child,.sc th{white-space:nowrap;overflow-wrap:normal}.sc{margin-top:8px}.src{font-size:12px;color:var(--mut);margin:12px 0 0}.sample{color:var(--bad);font-weight:700}
-@media(max-width:640px){.q{grid-template-columns:1fr 1fr}.q>:first-child{grid-column:1/-1}.q2>:first-child{grid-column:auto}.kv tr{display:grid;grid-template-columns:34% 66%}.kv th:empty,.kv td:empty{display:none}.kv th,.kv td{width:auto}.doc{padding:14px}}
+@media(max-width:640px){.q{grid-template-columns:1fr 1fr}.q>:first-child{grid-column:1/-1}.q2>:first-child{grid-column:auto}.q3{grid-template-columns:1fr}.kv tr{display:grid;grid-template-columns:34% 66%}.kv th:empty,.kv td:empty{display:none}.kv th,.kv td{width:auto}.doc{padding:14px}}
 @page{size:A4;margin:14mm}
 @media print{body{background:#fff;font-size:10.5pt}header,.ui,.off{display:none!important}main{padding:0;max-width:none}.doc{border:0;padding:0;margin:0;break-after:page}.doc.last{break-after:auto}.sc{overflow:visible}tr,h3{break-inside:avoid}h3{break-after:avoid}thead{display:table-header-group}th{-webkit-print-color-adjust:exact;print-color-adjust:exact}table{font-size:9.5pt}
 .kv tr{display:table-row}.kv th:empty,.kv td:empty{display:table-cell}.kv th{width:17%}.kv td{width:33%}}
@@ -48,6 +48,14 @@ th{background:var(--pale);font-weight:600}.kv th{width:17%}.kv td{width:33%}.n{t
  <p class="small">제출용 원본 발급:</p>
  <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.kras.go.kr">일사편리</a><a class="btn" target="_blank" rel="noopener" href="https://www.gov.kr">정부24</a><a class="btn" target="_blank" rel="noopener" href="https://www.eais.go.kr">세움터</a><a class="btn" target="_blank" rel="noopener" href="https://www.realtyprice.kr">공시가격알리미</a></div>
 </div>
+<form class="box ui" id="sim" hidden>
+ <b>유사매매사례가액 검토 (상속세·증여세)</b>
+ <div class="q q3"><div><label for="sx">세목</label><select id="sx"><option value="증여세">증여세</option><option value="상속세">상속세</option></select></div>
+ <div><label for="sb">평가기준일 (증여일·상속개시일)</label><input type="date" id="sb" min="2019-03-20" required></div>
+ <div><label for="sf">신고일 (신고했으면)</label><input type="date" id="sf"></div></div>
+ <div class="acts"><button class="p" id="sgo">요건에 맞는 거래 찾기</button></div>
+ <p class="small" id="smsg" role="status">공동주택은 동·호까지 넣어 조회해야 공동주택가격을 비교할 수 있습니다.</p>
+</form>
 <div id="out"></div>
 <p class="vw ui">이 화면은 국토교통부 브이월드(V-World) 오픈API와 공공데이터포털 자료를 이용해 만들었습니다.</p>
 </main>
@@ -105,18 +113,20 @@ function rowsOf(d) {
   return [];
 }
 const totalOf = d => { if (!d || typeof d !== 'object') return null; if (has(d.totalCount)) return Number(d.totalCount); for (const v of Object.values(d)) { const t = totalOf(v); if (t !== null) return t; } return null; };
-async function ned(op, pnu, extra = {}) {
-  let all = [];
-  for (let pageNo = 1; pageNo <= 10; pageNo++) {
+async function ned(op, pnu, extra = {}, max = 10) {
+  const page = async pageNo => {
     const d = await jsonp('/ned/data/' + op, {pnu, numOfRows: 1000, pageNo, ...extra}), e = findErr(d);
     if (e) throw new Error('브이월드 오류: ' + e);
     const r = rowsOf(d), t = totalOf(d);
     if (!r.length && t === null) throw new Error('브이월드 응답 형식이 예상과 다릅니다.');
-    if (!r.length && t > all.length) throw new Error('자료가 있다고 나오지만 읽지 못했습니다.');
-    all = all.concat(r);
-    if (!r.length || t === null || all.length >= t) return all.filter(x => String(x.pnu) === pnu);
-  }
-  throw new Error('자료가 너무 많습니다. 동·호를 입력해 주세요.');
+    if (!r.length && t > (pageNo - 1) * 1000) throw new Error('자료가 있다고 나오지만 읽지 못했습니다.');
+    return {r, t};
+  };
+  const f = await page(1), n = Math.ceil((f.t ?? f.r.length) / 1000);
+  if (n > max) throw new Error('자료가 너무 많습니다. 동·호를 입력해 주세요.');
+  let all = f.r;
+  for (let p = 2; p <= n; p += 4) (await Promise.all([0, 1, 2, 3].filter(i => p + i <= n).map(i => page(p + i)))).forEach(x => { all = all.concat(x.r); });
+  return all.filter(x => String(x.pnu) === pnu);
 }
 
 /* ── 주소 → 필지고유번호 ── */
@@ -148,7 +158,7 @@ const say = (s, bad) => { $('msg').textContent = s; $('msg').className = 'small'
 const busy = b => { $('go').disabled = $('daum').disabled = b; };
 const nowYm = () => new Date().toLocaleDateString('sv-SE', {timeZone: 'Asia/Seoul'}).slice(0, 7);
 $('tm').value = $('tm').max = nowYm();
-function reset() { cur = null; $('out').innerHTML = ''; $('cand').innerHTML = ''; $('bar').hidden = true; $('post').hidden = true; }
+function reset() { cur = null; $('out').innerHTML = ''; $('cand').innerHTML = ''; $('bar').hidden = $('sim').hidden = true; $('post').hidden = true; }
 async function ready() { if (!KEY) KEY = (await relay({a: 'cfg'})).vworld; }
 async function start(q) {
   const id = ++run; reset(); busy(true); say('주소를 찾고 있습니다.');
@@ -257,6 +267,119 @@ function tradeHtml(d) {
   return h;
 }
 
+/* ── 유사매매사례가액 (상증세법 시행령 §49, 시행규칙 §15③) ── */
+const iso = d => d.toLocaleDateString('sv-SE', {timeZone: 'Asia/Seoul'});
+const addM = (s, n) => { const [y, m, d] = s.split('-').map(Number), t = y * 12 + m - 1 + n, Y = Math.floor(t / 12), M = t % 12, e = new Date(Date.UTC(Y, M + 1, 0)).getUTCDate(); return Y + '-' + String(M + 1).padStart(2, '0') + '-' + String(Math.min(d, e)).padStart(2, '0'); };
+const endM = s => { const [y, m] = s.split('-').map(Number); return s.slice(0, 8) + new Date(Date.UTC(y, m, 0)).getUTCDate(); };
+const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+const nz = (s, u) => String(s ?? '').trim().replace(new RegExp(u + '$'), '').replace(/^0+(?=\d)/, '');
+/* 평가기간과 심의 대상 기간 */
+function period(tax, base, filed) {
+  const gift = tax === '증여세', to0 = addM(base, gift ? 3 : 6);
+  return {from: addM(base, -6), to: filed && filed < to0 ? filed : to0, to0, from2: addM(base, -24), limit: endM(addM(endM(base), gift ? 9 : 15)), filed};
+}
+/* 평가기준일에 이미 고시된 공동주택가격의 연도. 정기 공시는 해마다 4월 말이라 4.28~4.29은 따로 확인해야 합니다. */
+function priceYear(base) { const y = Number(base.slice(0, 4)), md = base.slice(5); return {y: md >= '04-30' ? y : y - 1, unsure: md === '04-28' || md === '04-29'}; }
+function unitsOf(rows, y, base) {
+  const m = new Map();
+  rows.filter(x => Number(x.stdrYear) === y && Number(x.pblntfPc) > 0 && (Number(x.stdrMt) < 6 || base >= y + '-10-01')).forEach(x => {
+    const k = nz(x.dongNm, '동') + '|' + nz(x.hoNm, '호'), o = m.get(k), key = v => String(v.stdrMt).padStart(2, '0') + (v.lastUpdtDt || '');
+    if (!o || key(x) >= key(o)) m.set(k, x);
+  });
+  return [...m].map(([k, x]) => ({k, dong: k.split('|')[0], ho: k.split('|')[1], area: Number(x.prvuseAr), floor: nz(x.floorNm, '층'), price: Number(x.pblntfPc)}));
+}
+function judge(subj, units, trades, p, base) {
+  const R = trades.map((t, i) => {
+    const o = t.o || (t.o = {i}), a = Number(t.excluUseAr), date = t.dt.replace(/\./g, '-');
+    Object.assign(o, {t, i, date, gap: Math.abs(days(base, date)), amt: Number(String(t.dealAmount).replace(/[,\s]/g, '')) * 10000, ad: (a - subj.area) / subj.area});
+    o.cand = units.filter(u => Math.abs(u.area - a) < 0.02 && u.floor === nz(t.floor, '층') && (!t.aptDong || u.dong === nz(t.aptDong, '동')));
+    const use = o.pick ? o.cand.filter(u => u.k === o.pick) : o.cand, pr = use.map(u => u.price);
+    o.lo = Math.min(...pr); o.hi = Math.max(...pr);
+    const df = pr.map(v => Math.abs(v - subj.price)), ok = df.filter(v => v * 100 <= subj.price * 5).length;
+    o.min = Math.min(...df); o.max = Math.max(...df);
+    o.self = use.some(u => u.k === subj.k) ? (use.length === 1 ? 2 : 1) : 0;
+    o.st = t.cdealType ? '해제' : Math.abs(a - subj.area) * 100 > subj.area * 5 + 1e-6 ? '면적' : !use.length ? '미확인' : !ok ? '가격' : ok === df.length ? '충족' : '확인';
+    o.zone = p.filed && date > p.filed ? 'late' : date >= p.from && date <= p.to ? 'in' : (date >= p.from2 && date < p.from) || (date > p.to && date <= p.limit) ? 'out' : '';
+    return o;
+  });
+  const C = R.filter(o => o.zone === 'in' && ['충족', '확인', '미확인'].includes(o.st)), best = Math.min(Infinity, ...C.filter(o => o.st === '충족').map(o => o.max));
+  const cont = C.filter(o => o.st === '미확인' || o.min <= best), open = cont.filter(o => o.st !== '충족' || o.min !== o.max);
+  const self = C.filter(o => o.self === 2);
+  let pick = [];
+  if (!self.length && cont.length && !open.length) { const g = Math.min(...cont.map(o => o.gap)); pick = cont.filter(o => o.gap === g); }
+  return {R, C, cont, open, self, pick, value: pick.length ? Math.round(pick.reduce((s, o) => s + o.amt, 0) / pick.length) : 0};
+}
+let SIM = null, simRun = 0;
+async function simulate() {
+  const d = cur, id = ++simRun, tax = $('sx').value, base = $('sb').value, filed = $('sf').value, today = iso(new Date()), msg = (t, bad) => { $('smsg').textContent = t; $('smsg').className = 'small' + (bad ? ' err' : ''); };
+  if (d.demo) return msg('예시 화면에서는 쓸 수 없습니다. 실제 주소를 조회해 주세요.', true);
+  if (!base || base < '2019-03-20' || base > today) return msg('평가기준일을 2019.3.20.부터 오늘 사이로 넣어 주세요. 그 전은 요건이 다릅니다.', true);
+  if (filed && filed < base) return msg('신고일이 평가기준일보다 빠릅니다.', true);
+  $('sgo').disabled = true; msg('거래와 공동주택가격을 모으고 있습니다. 대단지는 1분쯤 걸립니다.');
+  try {
+    const p = period(tax, base, filed), py = priceYear(base), pc = parcelOf(d.jibun), end = p.limit < today ? p.limit : today;
+    const ap = d.ho && d.r.apt ? d.r.apt.rows : [], me = unitsOf(ap, py.y, base), keys = new Set(me.map(u => u.k));
+    if (d.ho && d.r.apt && d.r.apt.err) throw new Error('이 집의 공동주택가격을 불러오지 못했습니다. 위에서 다시 조회해 주세요.');
+    if (keys.size > 1) throw new Error('같은 호수가 여러 동에 있습니다. 동을 넣어 다시 조회해 주세요.');
+    const subj = me[0], ks = subj ? kindsOf(d.r).filter(k => k === 'apt' || k === 'rh') : kindsOf(d.r);
+    if (subj && !ks.length) ks.push('apt', 'rh');
+    const months = (Number(end.slice(0, 4)) - Number(p.from2.slice(0, 4))) * 12 + Number(end.slice(5, 7)) - Number(p.from2.slice(5, 7)) + 1, trades = [], errs = [];
+    for (const k of ks) { try { const got = []; for (let i = 0; i < months; i += 12) got.push(...(await relay({a: 'trade', kind: k, sgg: d.pnu.slice(0, 5), umd: pc.umd, to: addM(end.slice(0, 7) + '-01', -i).slice(0, 7).replace('-', ''), n: Math.min(12, months - i)})).items);
+      got.forEach(x => trades.push({...x, kind: k, hit: same(k, x, d, pc), dt: x.dealYear + '.' + String(x.dealMonth).padStart(2, '0') + '.' + String(x.dealDay).padStart(2, '0')})); } catch (e) { errs.push(KIND[k] + ': ' + e.message); } }
+    const mine = trades.filter(t => t.hit && t.dt.replace(/\./g, '-') >= p.from2 && t.dt.replace(/\./g, '-') <= end).sort((a, b) => b.dt.localeCompare(a.dt));
+    const units = subj && mine.length ? unitsOf(await ned('getApartHousingPriceAttr', d.pnu, {stdrYear: py.y}, 40), py.y, base) : [];
+    if (id !== simRun || cur !== d) return;
+    SIM = {d, tax, base, filed, today, p, py, subj, units, mine, errs}; drawSim();
+    msg(errs.length ? '일부 실거래 자료를 불러오지 못했습니다. 결과에서 확인해 주세요.' : '검토표를 만들었습니다. 아래 마지막 문서를 확인해 주세요.', !!errs.length);
+    $('d5').scrollIntoView({behavior: 'smooth'});
+  } catch (e) { if (id === simRun) msg(e.message, true); } finally { if (id === simRun) $('sgo').disabled = false; }
+}
+function drawSim() {
+  const S = SIM, {p, subj, py} = S, dot = s => s.replace(/-/g, '.'), pct = v => (v * 100).toFixed(2) + '%';
+  let h = kv([['세목', S.tax], ['평가기준일', dot(S.base)], ['평가기간', dot(p.from) + ' ~ ' + dot(p.to)], ['신고일', S.filed ? dot(S.filed) : '넣지 않음'],
+    ...(subj ? [['적용 공동주택가격', num(subj.price) + '원 (' + py.y + '년 공시)'], ['전용면적', num(subj.area) + '㎡'], ['가격 5% 범위', num(Math.ceil(subj.price * .95)) + ' ~ ' + num(Math.floor(subj.price * 1.05)) + '원'], ['면적 5% 범위', num(Math.ceil(subj.area * 95) / 100) + ' ~ ' + num(Math.floor(subj.area * 105) / 100) + '㎡']] : [])]);
+  if (py.unsure && subj) h += `<p class="err">평가기준일이 공시일 무렵입니다. 그날 ${py.y + 1}년 가격이 이미 고시됐는지 확인해 주세요.</p>`;
+  S.errs.forEach(e => h += `<p class="err">조회하지 못한 자료가 있어 결과가 달라질 수 있습니다. ${esc(e)}</p>`);
+  const place = t => txt([t.aptDong ? t.aptDong + '동' : '', has(t.floor) ? t.floor + '층' : ''].filter(has).join(' '));
+  if (!subj) {
+    const L = S.mine.filter(t => !t.cdealType && t.dt >= dot(p.from) && t.dt <= dot(p.to));
+    h += `<h3>비교할 공동주택가격이 없습니다</h3><p>${S.d.ho ? '평가기준일에 고시된 공동주택가격을 찾지 못했습니다.' : '공동주택이면 동·호를 넣어 다시 조회해 주세요.'} 공동주택가격이 없는 재산은 5% 기준이 없고, 면적·위치·용도·종목·기준시가가 같거나 비슷한지를 종합해 판단합니다(시행규칙 §15③2호). 그래서 자동으로 고르지 않고 평가기간의 거래만 보여 드립니다.</p>` + (L.length ? tb(['계약일', '종류', '지번', '>면적(㎡)', '층', '>거래금액(원)', '비고'], L.slice(0, 50).map(t => [t.dt, KIND[t.kind], txt(t.jibun), num(t.excluUseAr || t.totalFloorAr || t.buildingAr || t.dealArea), txt(t.floor), won(t.dealAmount), txt(t.dealingGbn)])) : '<p>이 부동산과 지번이 맞는 거래가 평가기간에 없습니다.</p>');
+  } else {
+    const J = judge(subj, S.units, S.mine, p, S.base);
+    const dif = o => o.cand.length ? (o.min === o.max ? pct(o.min / subj.price) : pct(o.min / subj.price) + ' ~ ' + pct(o.max / subj.price)) : '-';
+    const who = o => place(o.t) + (o.cand.length > 1 ? `<br><select data-o="${o.i}" aria-label="호수 선택"><option value="">호수 선택</option>${o.cand.map(u => `<option value="${esc(u.k)}"${o.pick === u.k ? ' selected' : ''}>${esc(u.dong)}동 ${esc(u.ho)}호 (${num(u.price)})</option>`).join('')}</select>` : o.cand.length ? ' ' + esc(o.cand[0].ho) + '호' : '');
+    const ver = {충족: '충족', 확인: '호수에 따라 다름', 미확인: '가격 확인 안 됨', 면적: '면적 5% 초과', 가격: '가격 5% 초과', 해제: '계약 해제'};
+    const draw = L => tb(['계약일', '동·층', '>전용(㎡)', '>공동주택가격(원)', '>가격 차이', '>기준일과', '>거래금액(원)', '판정'], L.map(o => [o.t.dt, who(o), num(o.t.excluUseAr), o.cand.length ? (o.lo === o.hi ? num(o.lo) : num(o.lo) + ' ~ ' + num(o.hi)) : '-', dif(o), o.gap + '일', num(o.amt), ver[o.st] + (o.self ? '<br>이 집일 수 있음' : '') + (o.t.dealingGbn === '직거래' ? '<br>직거래' : '')]));
+    h += '<h3>검토 결과</h3><div class="best">';
+    if (J.self.length) h += `<p><b>이 집 자체의 거래로 보이는 건이 있습니다.</b></p><p>${J.self.map(o => o.t.dt + ' ' + num(o.amt) + '원').join(', ')}. 해당 재산의 매매가액이 있으면 유사매매사례가액은 적용하지 않습니다(시행령 §49② 단서).</p>`;
+    else if (J.value) h += `<p><b>우선 검토할 유사매매사례가액: ${num(J.value)}원</b></p><p>${J.pick.map(o => o.t.dt + ' 계약, ' + place(o.t)).join(' / ')}${J.pick.length > 1 ? ' (기준일과 거리가 같아 평균)' : ''}. 공동주택가격 차이가 가장 작은 거래 ${J.cont.length}건 중 평가기준일에 가장 가깝습니다.</p>`;
+    else if (J.cont.length) h += `<p><b>아직 하나로 정할 수 없습니다.</b></p><p>공개 자료에는 호수가 나오지 않습니다. 아래 ${J.open.length}건의 공동주택가격이 호수에 따라 달라지므로, 등기사항증명서 등으로 호수를 확인해 표에서 골라 주세요. 고르면 바로 다시 계산합니다.</p><p>${J.open.slice(0, 12).map(o => o.t.dt + ' ' + place(o.t)).join(' / ')}${J.open.length > 12 ? ' 외 ' + (J.open.length - 12) + '건' : ''}</p>`;
+    else h += '<p><b>평가기간에 요건에 맞는 거래가 없습니다.</b></p><p>아래 「평가기간 밖 거래」가 있으면 평가심의위원회 심의 대상이 될 수 있는지 검토해 주세요.</p>';
+    h += '</div>';
+    const ord = L => L.slice().sort((a, b) => (a.cand.length ? a.min : 1e18) - (b.cand.length ? b.min : 1e18) || a.gap - b.gap);
+    if (J.C.length) h += `<h3>요건에 맞거나 확인이 필요한 거래 ${J.C.length}건</h3>` + draw(ord(J.C));
+    const X = J.R.filter(o => o.zone === 'in' && ['면적', '가격', '해제'].includes(o.st));
+    if (X.length) h += `<h3>제외한 거래 ${X.length}건</h3>` + draw(X.slice(0, 20)) + (X.length > 20 ? '<p class="small">최근 20건만 표시했습니다.</p>' : '');
+    const O = J.R.filter(o => o.zone === 'out' && ['충족', '확인', '미확인'].includes(o.st)).sort((a, b) => a.gap - b.gap);
+    h += `<h3>평가기간 밖 거래 (참고)</h3><p class="small">${dot(p.from2)} ~ ${dot(S.filed && S.filed < p.limit ? S.filed : p.limit)} 중 평가기간을 뺀 기간입니다. 가격변동의 특별한 사정이 없고 평가심의위원회 심의를 거친 경우에만 시가에 포함될 수 있습니다.</p>` + (O.length ? draw(O.slice(0, 20)) + (O.length > 20 ? `<p class="small">기준일에 가까운 20건만 표시했습니다(전체 ${O.length}건).</p>` : '') : '<p>요건에 맞는 거래가 없습니다.</p>');
+    const F = J.R.filter(o => o.zone === 'late').length;
+    if (F) h += `<p class="small">신고일 뒤에 계약한 거래 ${F}건은 뺐습니다(시행령 §49④).</p>`;
+  }
+  const late = S.today < addM(p.to, 1);
+  h += '<h3>판정 기준</h3>' + tb(['항목', '기준', '근거'], [
+    ['평가기간', S.tax === '증여세' ? '증여일 전 6개월 ~ 후 3개월. 신고했으면 신고일까지' : '상속개시일 전후 6개월. 신고했으면 신고일까지', '시행령 §49①④'],
+    ['날짜 판단', '매매계약일', '시행령 §49②1호'],
+    ['비슷한 공동주택', '같은 단지, 전용면적 차이 5% 이내, 공동주택가격 차이 5% 이내', '시행규칙 §15③1호'],
+    ['비교할 공동주택가격', '평가기준일에 이미 고시된 가격', '대법원 2022두55606(2025.2.13.), 기준-2021-법무재산-0094'],
+    ['둘 이상이면', '① 공동주택가격 차이가 가장 작은 주택 ② 평가기준일에 가장 가까운 날 ③ 거리가 같으면 평균', '시행규칙 §15③1호 단서, 시행령 §49②, 조심2023중6852'],
+    ['평가기간 밖', '평가기준일 전 2년, 평가기간 후 법정결정기한까지. 평가심의위원회 심의 필요', '시행령 §49① 단서, 대법원 2025두30271(2025.7.3.)']])
+    + '<h3>신고 전에 확인할 것</h3><p>· 이 집 자체의 매매·감정·수용·경매·공매가액이 있으면 그 가액이 먼저입니다.<br>· 다른 세대의 감정·경매·공매가액도 유사재산 가액이 될 수 있으나 이 자료에는 매매만 있습니다.<br>· 특수관계인 사이의 거래인지는 나오지 않습니다. 「직거래」는 꼭 확인해 주세요.<br>· 같은 지번의 거래만 찾습니다. 단지가 여러 지번에 걸쳐 있으면 다른 지번도 확인해 주세요.<br>· 홈택스 「상속·증여재산 평가하기」 결과와 대조해 주세요.<br>· 취득세 시가인정액은 기간이 달라 이 표를 쓸 수 없습니다(지방세법 시행령 §14⑤).' + (late ? '<br>· <b>평가기간 거래가 아직 다 신고되지 않았을 수 있습니다. 신고 직전에 다시 조회해 주세요.</b>' : '') + '</p>';
+  addDoc(5, '유사매매사례가액 검토표', '유사매매사례가액', h, '국토교통부 실거래가 공개자료(공공데이터포털)·공동주택가격정보(브이월드)', S.d.at.toLocaleString('ko-KR', {timeZone: 'Asia/Seoul', dateStyle: 'medium', timeStyle: 'short'}));
+  $('d5').querySelectorAll('select[data-o]').forEach(e => e.onchange = () => { S.mine[e.dataset.o].o.pick = e.value; drawSim(); });
+  mark();
+}
+$('sim').onsubmit = e => { e.preventDefault(); simulate(); };
+
 /* ── 표시 ── */
 const kv = a => { let h = '<table class="kv">'; for (let i = 0; i < a.length; i += 2) h += '<tr>' + [a[i], a[i+1] || ['', '']].map(([k, v]) => `<th>${k}</th><td>${v}</td>`).join('') + '</tr>'; return h + '</table>'; };
 const tb = (head, rows) => `<div class="sc"><table><thead><tr>${head.map(h => `<th${h[0] === '>' ? ' class="n"' : ''}>${h.replace('>', '')}</th>`).join('')}</tr></thead><tbody>${rows.map(r => '<tr>' + r.map((c, i) => `<td${head[i][0] === '>' ? ' class="n"' : ''}>${c}</td>`).join('') + '</tr>').join('')}</tbody></table></div>`;
@@ -310,10 +433,16 @@ function docs(d) {
   out.push(['실거래가', '<div class="body">' + tradeHtml(d) + '</div>', '국토교통부 실거래가 공개자료(공공데이터포털)']);
   return out;
 }
+function addDoc(i, title, short, h, src, at) {
+  const d = cur, old = $('d' + i), html = `<section class="doc" id="d${i}"><div class="top"><h2>${title}</h2><p>${esc(d.jibun)}${d.road ? ' (' + esc(d.road) + ')' : ''}${d.ho ? ' ' + (d.dong ? esc(d.dong) + '동 ' : '') + esc(d.ho) + '호' : ''}</p>${d.demo ? '<p class="sample">예시 화면입니다. 실제 부동산이 아닌 지어낸 값입니다.</p>' : ''}</div>${h}<p class="src">출처: ${src} · 조회: ${esc(at)} · 세주세무회계<br>조회 결과를 정리한 참고자료로 법적 효력이 없습니다.</p></section>`;
+  if (old) old.outerHTML = html;
+  else { $('out').insertAdjacentHTML('beforeend', html); $('pick').insertAdjacentHTML('beforeend', `<label><input type="checkbox" data-i="${i}" checked>${short}</label>`); }
+}
 function show(d) {
   cur = d; const ds = docs(d), at = d.at.toLocaleString('ko-KR', {timeZone: 'Asia/Seoul', dateStyle: 'medium', timeStyle: 'short'});
-  $('out').innerHTML = ds.map(([t, h, s], i) => `<section class="doc" id="d${i}"><div class="top"><h2>${t} 조회서</h2><p>${esc(d.jibun)}${d.road ? ' (' + esc(d.road) + ')' : ''}</p>${d.demo ? '<p class="sample">예시 화면입니다. 실제 부동산이 아닌 지어낸 값입니다.</p>' : ''}</div>${h}<p class="src">출처: ${s} · 조회: ${esc(at)} · 세주세무회계<br>조회 결과를 정리한 참고자료로 법적 효력이 없습니다.</p></section>`).join('');
-  $('pick').innerHTML = ds.map(([t], i) => `<label><input type="checkbox" data-i="${i}" checked>${t}</label>`).join('');
+  $('out').innerHTML = ''; $('pick').innerHTML = '';
+  ds.forEach(([t, h, src], i) => addDoc(i, t + ' 조회서', t, h, src, at));
+  $('sim').hidden = false; $('smsg').textContent = '공동주택은 동·호까지 넣어 조회해야 공동주택가격을 비교할 수 있습니다.'; $('smsg').className = 'small';
   $('pick').onchange = mark; mark(); $('bar').hidden = false;
 }
 function mark() { const on = []; $('pick').querySelectorAll('input').forEach(c => { const s = $('d' + c.dataset.i); s.classList.toggle('off', !c.checked); s.classList.remove('last'); if (c.checked) on.push(s); }); if (on.length) on[on.length-1].classList.add('last'); $('pdf').disabled = !on.length || (on.some(s => s.id === 'd4') && !cur.trade && !cur.tradeErr); }
