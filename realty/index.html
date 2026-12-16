@@ -364,7 +364,7 @@ function drawSim() {
   } else {
     const J = judge(subj, S.units, S.mine, p, S.base);
     const dif = o => o.cand.length ? (o.min === o.max ? pct(o.min / subj.price) : pct(o.min / subj.price) + ' ~ ' + pct(o.max / subj.price)) : '-';
-    const who = o => '<span class="nw">' + place(o.t) + '</span>' + (o.cand.length > 1 && (o.self || o.cand.some(u => u.price !== o.cand[0].price)) ? `<br><select data-o="${o.i}" aria-label="호수 선택"><option value="">호수 선택</option>${o.cand.map(u => `<option value="${esc(u.k)}"${o.pick === u.k ? ' selected' : ''}>${esc(u.dong)}동 ${esc(u.ho)}호 (${num(u.price)})</option>`).join('')}</select><span class="po">${o.pick ? esc(o.pick.split('|')[1]) + '호' : '호수 미확인'}</span>` : o.cand.length === 1 ? ' ' + esc(o.cand[0].ho) + '호' : '');
+    const who = o => '<span class="nw">' + place(o.t) + '</span>' + (o.cand.length > 1 && (o.self || o.cand.some(u => u.price !== o.cand[0].price)) ? `<br><select data-o="${o.i}" aria-label="호수 선택"><option value="">호수 선택</option>${o.cand.map(u => `<option value="${esc(u.k)}"${o.pick === u.k ? ' selected' : ''}>${u.dong ? esc(u.dong) + '동 ' : ''}${esc(u.ho)}호 (${num(u.price)})</option>`).join('')}</select><span class="po">${o.pick ? esc(o.pick.split('|')[1]) + '호' : '호수 미확인'}</span>` : o.cand.length === 1 ? ' ' + esc(o.cand[0].ho) + '호' : '');
     const ver = {충족: '충족', 확인: '호수에 따라 다름', 미확인: '가격 확인 안 됨', 면적: '면적 5% 초과', 가격: '가격 5% 초과', 해제: '계약 해제'};
     const px = dt => { const u = unitsOf(S.d.r.apt.rows, priceYear(dt).y, dt); return u.length ? u[0].price : 0; };
     const chg = o => { const a = px(o.date); return a && o.date < S.base ? ((subj.price - a) / a * 100).toFixed(1).replace(/^(?=[1-9]|0\.[1-9])/, '+') + '%' : '-'; };
@@ -525,7 +525,7 @@ function docs(d) {
   else h += none(r.house, '개별주택가격 자료가 없습니다.');
   h += '<h3>공동주택가격 (아파트·연립·다세대)</h3>';
   if (!d.ho) h += '<p>동·호를 입력하면 조회합니다.</p>';
-  else { const g = {}; latest(r.apt.rows, 'aphusNm', 'dongNm', 'hoNm', 'prvuseAr').forEach(x => (g[[x.aphusNm, x.dongNm, x.hoNm, x.prvuseAr].join('|')] ||= []).push(x)); const ks = Object.keys(g); if (!ks.length) h += none(r.apt, '해당 동·호의 공동주택가격 자료가 없습니다.'); ks.forEach(k => { const x = g[k][0]; h += `<p>${txt(x.aphusNm)} ${txt(x.dongNm)}동 ${txt(x.hoNm)}호 · 전용 ${num(x.prvuseAr)}㎡</p>`.replace('동동', '동').replace('호호', '호') + tb(['기준', '>공동주택가격(원)', '>전년 대비'], g[k].map((y, i) => [ym(y), num(y.pblntfPc), rate(g[k], i, 'pblntfPc')])); }); }
+  else { const g = {}; latest(r.apt.rows, 'aphusNm', 'dongNm', 'hoNm', 'prvuseAr').forEach(x => (g[[x.aphusNm, x.dongNm, x.hoNm, x.prvuseAr].join('|')] ||= []).push(x)); const ks = Object.keys(g); if (!ks.length) h += none(r.apt, '해당 동·호의 공동주택가격 자료가 없습니다.'); ks.forEach(k => { const x = g[k][0]; h += `<p>${txt(x.aphusNm)} ${has(x.dongNm) ? txt(x.dongNm) + '동 ' : ''}${txt(x.hoNm)}호 · 전용 ${num(x.prvuseAr)}㎡</p>`.replace('동동', '동').replace('호호', '호') + tb(['기준', '>공동주택가격(원)', '>전년 대비'], g[k].map((y, i) => [ym(y), num(y.pblntfPc), rate(g[k], i, 'pblntfPc')])); }); }
   out.push(['주택가격', h, '국토교통부 개별주택가격정보·공동주택가격정보(브이월드)']);
   out.push(['실거래가', '<div class="body">' + tradeHtml(d) + '</div>', '국토교통부 실거래가 공개자료(공공데이터포털)']);
   return out;
